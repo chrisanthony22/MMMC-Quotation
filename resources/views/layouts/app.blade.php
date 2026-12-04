@@ -17,18 +17,37 @@
 </head>
 <body class="bg-hull-50 text-slate-800 font-sans antialiased">
 <header class="bg-hull-900 text-white">
-    <div class="max-w-[1500px] mx-auto px-4 h-14 flex items-center gap-8">
-        <a href="{{ route('projects.index') }}" class="font-semibold tracking-tight">Drydock PM</a>
-        <nav class="flex gap-1 text-sm">
-            @php
-                $nav = ['projects.index' => ['Projects', 'projects*'], 'customers.index' => ['Customers', 'customers*'],
-                        'services.index' => ['Services & rates', 'services*'], 'categories.index' => ['Categories', 'categories*']];
-            @endphp
-            @foreach ($nav as $route => [$label, $pattern])
-                <a href="{{ route($route) }}"
-                   class="px-3 py-2 rounded-md {{ request()->is($pattern) ? 'bg-white/15' : 'hover:bg-white/10' }}">{{ $label }}</a>
-            @endforeach
-        </nav>
+    <div class="max-w-[1500px] mx-auto px-4 h-14 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-8">
+            <a href="{{ route('projects.index') }}" class="font-semibold tracking-tight">Drydock PM</a>
+            <nav class="flex gap-1 text-sm">
+                @php
+                    $nav = [
+                        'projects.index' => ['Projects', 'projects*'],
+                        'customers.index' => ['Customers', 'customers*'],
+                        'services.index' => ['Services & rates', 'services*'],
+                        'categories.index' => ['Categories', 'categories*'],
+                        'items.index' => ['Items', 'items*'],
+                        'uoms.index' => ['UOM', 'uoms*'],
+                        'users.index' => ['Users', 'users*'],
+                    ];
+                @endphp
+                @foreach ($nav as $route => [$label, $pattern])
+                    <a href="{{ route($route) }}"
+                       class="px-3 py-2 rounded-md {{ request()->is($pattern) ? 'bg-white/15' : 'hover:bg-white/10' }}">{{ $label }}</a>
+                @endforeach
+            </nav>
+        </div>
+
+        @auth
+        <div class="flex items-center gap-4 text-sm">
+            <span class="text-slate-300">{{ auth()->user()->name }}</span>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-xs font-medium">Logout</button>
+            </form>
+        </div>
+        @endauth
     </div>
 </header>
 
