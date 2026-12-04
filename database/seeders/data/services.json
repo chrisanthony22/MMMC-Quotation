@@ -1,0 +1,2670 @@
+[
+ {
+  "name": "A. Drydocking and Undocking (using slip way)",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "Drydock of small vessel minumum charge below 30.5 LM",
+    "uom": "N/A",
+    "rate": 45500,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Drydock of vessel per linear meter (LOA) above 30.5 LM",
+    "uom": "LM",
+    "rate": 1491.8,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Lay days",
+    "description": "First ten days in dry dock per day",
+    "uom": "LM",
+    "rate": 149.2,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Lay days",
+    "description": "Exceeding ten day in drydock per day",
+    "uom": "LM",
+    "rate": 268.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "In excess of 12 meter in breadth",
+    "uom": "LM",
+    "rate": 1790.16,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "With cargo on board, fuel and water (FW/SW) in excess of 5 tons",
+    "uom": "LM",
+    "rate": 1939.34,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "Heavy structure vessel and excess ballast with more than 5 tons",
+    "uom": "LM",
+    "rate": 1939.34,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "Emergency dry dock",
+    "uom": "LM",
+    "rate": 1790.16,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "A. Drydocking and Undocking (Using Airbag and/ or Steel roller) A",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "Drydock of small vessel minumum charge below 30.5 LM",
+    "uom": "N/A",
+    "rate": 45500,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Drydock of vessel per linear meter (LOA) above 30.5 LM",
+    "uom": "LM",
+    "rate": 2580.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Lay days",
+    "description": "First ten days in dry dock per day",
+    "uom": "LM",
+    "rate": 149.2,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Lay days",
+    "description": "Exceeding ten day in drydock per day",
+    "uom": "LM",
+    "rate": 268.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "In excess of 12 meter in breadth",
+    "uom": "LM",
+    "rate": 2838.6,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "With cargo on board, fuel and water (FW/SW) in excess of 5 tons",
+    "uom": "LM",
+    "rate": 3096.6,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "Heavy structure vessel and excess ballast with more than 5 tons",
+    "uom": "LM",
+    "rate": 3096.6,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "B. Drydocking and Undocking (using slip way) B",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "Drydock of small vessel minumum charge below 30.5 LM",
+    "uom": "N/A",
+    "rate": 50325,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Drydock of vessel per linear meter (LOA) above 30.5 LM",
+    "uom": "LM",
+    "rate": 1650,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Lay days",
+    "description": "First ten days in dry dock per day",
+    "uom": "LM",
+    "rate": 165,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Lay days",
+    "description": "Exceeding ten day in drydock per day",
+    "uom": "LM",
+    "rate": 297,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "In excess of 12 meter in breadth",
+    "uom": "LM",
+    "rate": 1980,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "With cargo on board, fuel and water (FW/SW) in excess of 5 tons",
+    "uom": "LM",
+    "rate": 2145,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "Heavy structure vessel and excess ballast with more than 5 tons",
+    "uom": "LM",
+    "rate": 1980,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "Emergency dry dock",
+    "uom": "LM",
+    "rate": 1790.16,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "B. Drydocking and Undocking (Using Airbag and/ or Steel roller)",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "Drydock of small vessel minumum charge below 30.5 LM",
+    "uom": "N/A",
+    "rate": 50325,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Drydock of vessel per linear meter (LOA) above 30.5 LM",
+    "uom": "LM",
+    "rate": 2952,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Lay days",
+    "description": "First ten days in dry dock per day",
+    "uom": "LM",
+    "rate": 165,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Lay days",
+    "description": "Exceeding ten day in drydock per day",
+    "uom": "LM",
+    "rate": 297,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "In excess of 12 meter in breadth",
+    "uom": "LM",
+    "rate": 3542.4,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "With cargo on board, fuel and water (FW/SW) in excess of 5 tons",
+    "uom": "LM",
+    "rate": 3040.5,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "HULL BLOCKS",
+  "note": null,
+  "services": [
+   {
+    "sub_category": "Hull block services",
+    "description": "Hull block per set",
+    "uom": "Set",
+    "rate": 864,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Hull block services",
+    "description": "Keel block per set",
+    "uom": "Set",
+    "rate": 1728,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Hull block services",
+    "description": "Transverse beam per piece",
+    "uom": "Set",
+    "rate": 1728,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Hull block services",
+    "description": "Stand steel post per piece",
+    "uom": "Set",
+    "rate": 3000,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "GENERAL RELATED SERVICES",
+  "note": null,
+  "services": [
+   {
+    "sub_category": "TOWAGE",
+    "description": "For traffic assistance only",
+    "uom": "Pax",
+    "rate": 1500,
+    "rate_note": null
+   },
+   {
+    "sub_category": "TUG",
+    "description": "Single screw tugboat",
+    "uom": "Hr",
+    "rate": 4500,
+    "rate_note": null
+   },
+   {
+    "sub_category": "TUG",
+    "description": "Twin screw tugboat",
+    "uom": "Hr",
+    "rate": 7500,
+    "rate_note": null
+   },
+   {
+    "sub_category": "BERTH HIRE",
+    "description": "Passing Vessel",
+    "uom": "24 Hrs / Day",
+    "rate": 5000,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "WHARFAGE",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "First Ten days of wharfage",
+    "uom": "LM",
+    "rate": 1500,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "After 10 days the above rate be added",
+    "uom": null,
+    "rate": null,
+    "rate_note": "10% surcharge"
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "After 30 days the above rate be added",
+    "uom": null,
+    "rate": null,
+    "rate_note": "20% surcharge"
+   },
+   {
+    "sub_category": "Surcharge",
+    "description": "After completion of works the above rate be added",
+    "uom": null,
+    "rate": null,
+    "rate_note": "30% surcharge"
+   }
+  ]
+ },
+ {
+  "name": "MOORING AND UNMOORING",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "MOORING AND UNMOORING",
+    "uom": "Move-tug",
+    "rate": 4500,
+    "rate_note": null
+   },
+   {
+    "sub_category": "MOORING AND UNMOORING",
+    "description": "Single screw tugboat",
+    "uom": "Move-tug",
+    "rate": 7500,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Twin screw tugboat",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "ELECTRICAL SUPPLY",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "Connection and disconnection of shore power",
+    "uom": "Hr",
+    "rate": 2500,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Connection and disconnection of shore power (power cable supply by shipyard)",
+    "uom": "Hr",
+    "rate": 5000,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Power supply for light per 8 hrs / day",
+    "description": "up to 100 watts",
+    "uom": "8 Hrs / Day",
+    "rate": 50,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Power supply for light per 8 hrs / day",
+    "description": "up to 500 watts",
+    "uom": "8 Hrs / Day",
+    "rate": 250,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Power supply for light per 8 hrs / day",
+    "description": "up to 1000 watts",
+    "uom": "8 Hrs / Day",
+    "rate": 450,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "WATER SUPPLY",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "Water hose connectioni and disconnection",
+    "uom": "Hr",
+    "rate": 1000,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Supply of fresh water per minimum 5 cubic meter",
+    "uom": "Tons",
+    "rate": 600,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Water consumption of crew per head / per day",
+    "uom": "Pax/ Day",
+    "rate": 70,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "FIRE WATCHMAN",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "Fire watchman",
+    "uom": null,
+    "rate": 1500,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Using ABC fire extuingisher",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "SECURITY WATCHMAN",
+  "note": null,
+  "services": [
+   {
+    "sub_category": "Labor - 12 hrs duty (On-board vessel upon request)",
+    "description": "Blue guard (armed) minimum of one month and fraciton be consider a month",
+    "uom": "Day",
+    "rate": 1600,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Labor - 12 hrs duty (On-board vessel upon request)",
+    "description": "Guard (un-armed) minimum of one month and fraciton be consider a month",
+    "uom": "Day",
+    "rate": 1000,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Labor - Per Day Charges (Within vicinity, daily security)",
+    "description": "Blue guard (armed) minimum of one month and fraciton be consider a month",
+    "uom": "Day",
+    "rate": 1600,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Labor - Per Day Charges (Within vicinity, daily security)",
+    "description": "Guard (un-armed) minimum of one month and fraciton be consider a month",
+    "uom": "Day",
+    "rate": 850,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "GARBAGE",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "Provide garbage bin to vessel",
+    "uom": "Drum",
+    "rate": 1500,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Garbage disposal",
+    "uom": "Bin Disposal",
+    "rate": 4500,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Storage Fee (including waste materials, excess materials and others)",
+    "uom": "Sqm/Day",
+    "rate": 400,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "RENTALS",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "Welding machine up to 300 amp with cable and accessories",
+    "uom": "Unit",
+    "rate": 850,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Welding machine from 350 to 500 amp with cable and accessories",
+    "uom": "Unit",
+    "rate": 1000,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Power connection and disconnection of welding machine",
+    "uom": "Unit",
+    "rate": 500,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Power connection and disconnection of welding machine using generating set",
+    "uom": "Unit",
+    "rate": 850,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Cutting outfit per day with 10 meters hose length",
+    "uom": "Unit / 8Hrs",
+    "rate": 1200,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "MIG and TIG welding machine with cable and accessories (excluding argon gas tank)",
+    "uom": "Unit",
+    "rate": 1450,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Plasma cutting",
+    "uom": "Unit",
+    "rate": 1450,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Electrical submersible pump 1.5\" to 2\" dia with extension cord of 10 meters length",
+    "uom": "Unit / 8Hrs",
+    "rate": 1000,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Grinder or hand drill with extension cord of 10 meters length - 4\" diameter",
+    "uom": "Unit / 8Hrs",
+    "rate": 500,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Chain block 1.5 tons to 5 tons capacity per unit",
+    "uom": "Unit / 8Hrs",
+    "rate": 500,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Cranage (minimum of 2 hrs. fractional considered an hour)",
+    "description": "For 5 to 10 hours",
+    "uom": "Hr",
+    "rate": 5000,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Cranage (minimum of 2 hrs. fractional considered an hour)",
+    "description": "For 15 to 35 tons",
+    "uom": "Hr",
+    "rate": 6000,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Cranage (minimum of 2 hrs. fractional considered an hour)",
+    "description": "Applicable for floating dock",
+    "uom": "Lift",
+    "rate": 1000,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Cover charges for own equipment if owner (for sub-con)",
+    "uom": "Unit / Day",
+    "rate": 1200,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Rental for Jack Hammer",
+    "uom": "Hr",
+    "rate": 2500,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Boom Truck (3-4 toner)",
+    "uom": "Hr",
+    "rate": 4000,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "VESSEL TANK",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "Gas free per tank test of vessel with certificate",
+    "uom": "Tank",
+    "rate": 15000,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Tank degassing using blowers",
+    "uom": null,
+    "rate": null,
+    "rate_note": "Prevailing Cost"
+   },
+   {
+    "sub_category": null,
+    "description": "Providing per blower per 8 hrs (single phase)",
+    "uom": "Unit/day",
+    "rate": 600,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "C. HULL PREPARATION, PAINTING and PRESERVATION",
+  "note": null,
+  "services": []
+ },
+ {
+  "name": "VESSEL HULL SURFACE CLEANING",
+  "note": "Vessel hull surface cleaning - for the hull and other exterior surface area which may apply and an additional of 35% for internal surface areas.",
+  "services": [
+   {
+    "sub_category": null,
+    "description": "1. Provide scupper bleeder prior for hull surface cleaning and painitng per location",
+    "uom": "location",
+    "rate": 1850,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "2. Provide scaffolding or staging per location",
+    "uom": "location",
+    "rate": 7000,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "3. Scaping of barnacles and other marine growth",
+    "uom": "SM",
+    "rate": 77.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "4. Apply fresh water washing using pressurized water pump (removal of salt deposit)",
+    "uom": "SM",
+    "rate": 180,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "5. Apply chipping for stubborn rush or heavy corroded surface",
+    "uom": "SM",
+    "rate": 354,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "6. Wire Brush on hull surface",
+    "uom": "SM",
+    "rate": 150,
+    "rate_note": null
+   },
+   {
+    "sub_category": "7. Power tool grinding on hull surface",
+    "description": "a. For light sanding",
+    "uom": "SM",
+    "rate": 260,
+    "rate_note": null
+   },
+   {
+    "sub_category": "7. Power tool grinding on hull surface",
+    "description": "b. For bare metal sanding",
+    "uom": "SM",
+    "rate": 325,
+    "rate_note": null
+   },
+   {
+    "sub_category": "8. Wet Abrasive blast (WAB) cleaning process (minimum of 22 square meters) in accordance of Swedish SA standard classificatoin and NACE (National Association of Corrosion Engineer) for surface finish level.",
+    "description": "a. Sweep blasting WAB (SA 1) surface level",
+    "uom": "SM",
+    "rate": 342.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "b. Commercial blasting WAB (SA 2, spot blasting) surface level",
+    "uom": "SM",
+    "rate": 565.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "c. Near white blasting WAB (SA 2.5, bare metal) surface level",
+    "uom": "SM",
+    "rate": 610.8,
+    "rate_note": null
+   },
+   {
+    "sub_category": "9. Surchage on all internal tank surface area cleaning (rate depending the condition of the tank)",
+    "description": "a. sludge tank",
+    "uom": null,
+    "rate": null,
+    "rate_note": "All prevailing cost"
+   },
+   {
+    "sub_category": null,
+    "description": "b. ballast tank",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "c. Fuel oil tank",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "d. Cargo tank",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "e. Any other tanks for subject for rust or other debris for clearing",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "10. Environmental Fee",
+    "uom": null,
+    "rate": null,
+    "rate_note": "Shipyard Discretion"
+   }
+  ]
+ },
+ {
+  "name": "C2. PAINTING WORKS and PRESERVATION",
+  "note": "Painting works - paints applied on all surface areas done on the surface cleaning services under item B.1 in accordance of paint inspector paint scheme. Paint materials shall be provided / supplied by the owner and / or be supplied by the shipyard with special arrangement.",
+  "services": [
+   {
+    "sub_category": null,
+    "description": "* Internal paint rate will be subject of 20% surcharge",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "1. Apply paint on the hull surface arae (manual) per coat",
+    "uom": "SM",
+    "rate": 62.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "2. Apply paint on the hull surface arae (sprayl) per coat",
+    "uom": "SM",
+    "rate": 68.75,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Hull Marking",
+    "description": "a. Draft and Plimsoll marks",
+    "uom": null,
+    "rate": 3150,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Hull Marking",
+    "description": "b. Vessel's name",
+    "uom": null,
+    "rate": 4550,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Hull Marking",
+    "description": "c. Port of Registry",
+    "uom": null,
+    "rate": 45550,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Preservation (anode removal)",
+    "description": "a. Bolted type",
+    "uom": "pc",
+    "rate": 450,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Preservation (anode removal)",
+    "description": "b. Welded Type",
+    "uom": "pc",
+    "rate": 350,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Preservation (anode removal)",
+    "description": "c. Metal strap guard per anode",
+    "uom": "anode",
+    "rate": 430,
+    "rate_note": null
+   },
+   {
+    "sub_category": "a. Bolted type",
+    "description": "a.1 Cementing the bolt",
+    "uom": "pc",
+    "rate": 450,
+    "rate_note": null
+   },
+   {
+    "sub_category": "a. Bolted type",
+    "description": "a.2 Installation of rudder gasket",
+    "uom": "pc",
+    "rate": 130,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "b. Welded Type",
+    "uom": "pc",
+    "rate": 390,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "c. Installation on metal srap guard for anti-theft, 2pc / anode",
+    "uom": "anode",
+    "rate": 850,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "D. PROPELLER, TAILSHAFT and STERN GEAR WORKS",
+  "note": "Tail shaft - propeller shaft arrangement some consist of tail shaft and intermediate shaft and all works enumerated below with rate accordingly",
+  "services": []
+ },
+ {
+  "name": "D1. TAILSHAFT",
+  "note": null,
+  "services": []
+ },
+ {
+  "name": "Propeller Shaft Works and Services",
+  "note": null,
+  "services": [
+   {
+    "sub_category": "1. Measuring tail shaft clearance form conventional bearing including removal and re-fitting of rope guard and packing gland (per shaft) / Tailshaft Diameter",
+    "description": "a. up to 75mm (3\")",
+    "uom": null,
+    "rate": 2680,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Measuring tail shaft clearance form conventional bearing including removal and re-fitting of rope guard and packing gland (per shaft) / Tailshaft Diameter",
+    "description": "b. 76mm to 100mm (4\")",
+    "uom": null,
+    "rate": 3210,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Measuring tail shaft clearance form conventional bearing including removal and re-fitting of rope guard and packing gland (per shaft) / Tailshaft Diameter",
+    "description": "c. 101mm to 150mm (6\")",
+    "uom": null,
+    "rate": 4320,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Measuring tail shaft clearance form conventional bearing including removal and re-fitting of rope guard and packing gland (per shaft) / Tailshaft Diameter",
+    "description": "d. 151mm to 200mm (8\")",
+    "uom": null,
+    "rate": 5650,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Measuring tail shaft clearance form conventional bearing including removal and re-fitting of rope guard and packing gland (per shaft) / Tailshaft Diameter",
+    "description": "e. 254mm (10\")",
+    "uom": null,
+    "rate": 7008,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Measuring tail shaft clearance form conventional bearing including removal and re-fitting of rope guard and packing gland (per shaft) / Tailshaft Diameter",
+    "description": "f. 305mm (12\")",
+    "uom": null,
+    "rate": 8380,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Measuring tail shaft clearance form conventional bearing including removal and re-fitting of rope guard and packing gland (per shaft) / Tailshaft Diameter",
+    "description": "g. 355mm (14\")",
+    "uom": null,
+    "rate": 9750,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Repack stern gland per location (Tailshaft Diameter)",
+    "description": "a. up to 75mm (3\")",
+    "uom": null,
+    "rate": 2640,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Repack stern gland per location (Tailshaft Diameter)",
+    "description": "b. 76mm to 100mm (4\")",
+    "uom": null,
+    "rate": 3155,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Repack stern gland per location (Tailshaft Diameter)",
+    "description": "c. 101mm to 150mm (6\")",
+    "uom": null,
+    "rate": 4580,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Repack stern gland per location (Tailshaft Diameter)",
+    "description": "d. 151mm to 200mm (8\")",
+    "uom": null,
+    "rate": 545,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Repack stern gland per location (Tailshaft Diameter)",
+    "description": "e. 254mm (10\")",
+    "uom": null,
+    "rate": 6350,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Repack stern gland per location (Tailshaft Diameter)",
+    "description": "f. 305mm (12\")",
+    "uom": null,
+    "rate": 7250,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Repack stern gland per location (Tailshaft Diameter)",
+    "description": "g. 355mm (14\")",
+    "uom": null,
+    "rate": 8150,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Withdraw of Tail shaft, Inspection and Re-installation: -more than 4.8m (16 ft) in length of tailshaft with additional of 50% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "a. up to 75mm (3\")",
+    "uom": null,
+    "rate": 9020,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Withdraw of Tail shaft, Inspection and Re-installation: -more than 4.8m (16 ft) in length of tailshaft with additional of 50% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "b. 76mm to 100mm (4\")",
+    "uom": null,
+    "rate": 14520,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Withdraw of Tail shaft, Inspection and Re-installation: -more than 4.8m (16 ft) in length of tailshaft with additional of 50% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "c. 101mm to 150mm (6\")",
+    "uom": null,
+    "rate": 20012,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Withdraw of Tail shaft, Inspection and Re-installation: -more than 4.8m (16 ft) in length of tailshaft with additional of 50% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "d. 151mm to 200mm (8\")",
+    "uom": null,
+    "rate": 33360,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Withdraw of Tail shaft, Inspection and Re-installation: -more than 4.8m (16 ft) in length of tailshaft with additional of 50% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "e. 254mm (10\")",
+    "uom": null,
+    "rate": 47806,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Withdraw of Tail shaft, Inspection and Re-installation: -more than 4.8m (16 ft) in length of tailshaft with additional of 50% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "f. 305mm (12\")",
+    "uom": null,
+    "rate": 60092,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Withdraw of Tail shaft, Inspection and Re-installation: -more than 4.8m (16 ft) in length of tailshaft with additional of 50% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "g. 355mm (14\")",
+    "uom": null,
+    "rate": 73550,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Dismantle Intermediate shaft inclduing conventional bearing and re-install after work (per shaft): -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "a. up to 75mm (3\")",
+    "uom": null,
+    "rate": 16065,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Dismantle Intermediate shaft inclduing conventional bearing and re-install after work (per shaft): -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "b. 76mm to 100mm (4\")",
+    "uom": null,
+    "rate": 17720,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Dismantle Intermediate shaft inclduing conventional bearing and re-install after work (per shaft): -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "c. 101mm to 150mm (6\")",
+    "uom": null,
+    "rate": 28015,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Dismantle Intermediate shaft inclduing conventional bearing and re-install after work (per shaft): -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "d. 151mm to 200mm (8\")",
+    "uom": null,
+    "rate": 41275,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Dismantle Intermediate shaft inclduing conventional bearing and re-install after work (per shaft): -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "e. 254mm (10\")",
+    "uom": null,
+    "rate": 54535,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Dismantle Intermediate shaft inclduing conventional bearing and re-install after work (per shaft): -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "f. 305mm (12\")",
+    "uom": null,
+    "rate": 67850,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Dismantle Intermediate shaft inclduing conventional bearing and re-install after work (per shaft): -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "g. 355mm (14\")",
+    "uom": null,
+    "rate": 81065,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Transport the tailshaft / intermediate shaft from shipyard to machine shop to check the straightness on lathe, polish the broze sleeve and haul back after work to the shipyard (per shaft):: -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "a. up to 75mm (3\")",
+    "uom": null,
+    "rate": 10930,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Transport the tailshaft / intermediate shaft from shipyard to machine shop to check the straightness on lathe, polish the broze sleeve and haul back after work to the shipyard (per shaft):: -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "b. 76mm to 100mm (4\")",
+    "uom": null,
+    "rate": 12054,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Transport the tailshaft / intermediate shaft from shipyard to machine shop to check the straightness on lathe, polish the broze sleeve and haul back after work to the shipyard (per shaft):: -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "c. 101mm to 150mm (6\")",
+    "uom": null,
+    "rate": 19058,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Transport the tailshaft / intermediate shaft from shipyard to machine shop to check the straightness on lathe, polish the broze sleeve and haul back after work to the shipyard (per shaft):: -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "d. 151mm to 200mm (8\")",
+    "uom": null,
+    "rate": 29484,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Transport the tailshaft / intermediate shaft from shipyard to machine shop to check the straightness on lathe, polish the broze sleeve and haul back after work to the shipyard (per shaft):: -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "e. 254mm (10\")",
+    "uom": null,
+    "rate": 39900,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Transport the tailshaft / intermediate shaft from shipyard to machine shop to check the straightness on lathe, polish the broze sleeve and haul back after work to the shipyard (per shaft):: -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "f. 305mm (12\")",
+    "uom": null,
+    "rate": 50335,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Transport the tailshaft / intermediate shaft from shipyard to machine shop to check the straightness on lathe, polish the broze sleeve and haul back after work to the shipyard (per shaft):: -more than 4.8m (16 ft) in length of tailshaft with additional of 25% in tariff rate as enumerated (per shaft). / Tailshaft Diameter",
+    "description": "g. 355mm (14\")",
+    "uom": null,
+    "rate": 60755,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "Shaft services surcharge (per shat)",
+  "note": null,
+  "services": [
+   {
+    "sub_category": "5. Shaft services surcharge (per shat)",
+    "description": "a. Cementing the bolted holes",
+    "uom": "pc",
+    "rate": 650,
+    "rate_note": null
+   },
+   {
+    "sub_category": "5. Shaft services surcharge (per shat)",
+    "description": "b. Shaft to be drawn inwards per location",
+    "uom": null,
+    "rate": null,
+    "rate_note": "Additional 100% on the above rates"
+   },
+   {
+    "sub_category": "5. Shaft services surcharge (per shat)",
+    "description": "c. Oil seals removal and Installation per shaft (owner supplied oil seals)",
+    "uom": "shaft",
+    "rate": 4560,
+    "rate_note": null
+   },
+   {
+    "sub_category": "d. Cut less bearing removal and installation;",
+    "description": "Lignum vitae per location",
+    "uom": null,
+    "rate": 3650,
+    "rate_note": null
+   },
+   {
+    "sub_category": "d. Cut less bearing removal and installation;",
+    "description": "Thordon (using dry ice owner supplied) per location",
+    "uom": null,
+    "rate": 25560,
+    "rate_note": null
+   },
+   {
+    "sub_category": "d. Cut less bearing removal and installation;",
+    "description": "Thordon (using securing bolt) per location",
+    "uom": null,
+    "rate": 6880,
+    "rate_note": null
+   },
+   {
+    "sub_category": "e. Uncoupling and re-coupling the propeller shaft from gear box prior for shaft withdrawal.",
+    "description": "Conventional shaft per location",
+    "uom": null,
+    "rate": 4850,
+    "rate_note": null
+   },
+   {
+    "sub_category": "f. Uncoupling CCP propeller per withdrawal of tailshaft",
+    "description": "3 bladed CCP propeller",
+    "uom": null,
+    "rate": null,
+    "rate_note": "Additional 100% on the above rates"
+   },
+   {
+    "sub_category": "f. Uncoupling CCP propeller per withdrawal of tailshaft",
+    "description": "4 bladed CCP propeller",
+    "uom": null,
+    "rate": null,
+    "rate_note": "Additional 150% on the above rates"
+   },
+   {
+    "sub_category": "g. Installating oil for shaft lubricant per shaft",
+    "description": "Additional for shaft lubricant above 4.85m (16ft) in length per shaft",
+    "uom": null,
+    "rate": null,
+    "rate_note": "Additional 50% on the above rates"
+   },
+   {
+    "sub_category": "6. Other services will be charge separately:",
+    "description": "a. Machining of tailshaft and intermediate shaft",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "6. Other services will be charge separately:",
+    "description": "b. Shaft bronze sleeve renewal or re-facing",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "6. Other services will be charge separately:",
+    "description": "c. Straightnening the tail shaft",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "6. Other services will be charge separately:",
+    "description": "d. Coupling re-facing",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "6. Other services will be charge separately:",
+    "description": "e. Shaft to propeller hub and coupling blue fitting",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "6. Other services will be charge separately:",
+    "description": "f. Bronze sleeve fabrication / machining and fit to shaft",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "6. Other services will be charge separately:",
+    "description": "g. Crack Test using non-destructive die penetrant testing (magnaflux)",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "6. Other services will be charge separately:",
+    "description": "h. Machining shaft bearing using lignum vitae or thordon",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "D2. PROPELLER",
+  "note": "Propeller - ship propeller types of fixed pitch propeller (FPP), controllable pitch propeller (CPP), controllable rotating propeller (CRP) and waterjets. Type of propeller not listed on this tariff shall have a special arrangement with the shipyard and ship owner or representative.",
+  "services": [
+   {
+    "sub_category": "1. In place propeller cleaning and polishing (per propeller) -surcharge for five (5) bladed propeller 25% / Propeller Diameter",
+    "description": "a. Up to 610mm (24\")",
+    "uom": null,
+    "rate": 3510,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. In place propeller cleaning and polishing (per propeller) -surcharge for five (5) bladed propeller 25% / Propeller Diameter",
+    "description": "b. 611mm to 1220mm (48\")",
+    "uom": null,
+    "rate": 69656,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. In place propeller cleaning and polishing (per propeller) -surcharge for five (5) bladed propeller 25% / Propeller Diameter",
+    "description": "c. 1221mm to 1525mm (60\")",
+    "uom": null,
+    "rate": 13310,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. In place propeller cleaning and polishing (per propeller) -surcharge for five (5) bladed propeller 25% / Propeller Diameter",
+    "description": "d. 1526mm to 1630mm (72\")",
+    "uom": null,
+    "rate": 16264,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. In place propeller cleaning and polishing (per propeller) -surcharge for five (5) bladed propeller 25% / Propeller Diameter",
+    "description": "e. 1631mm and above (72\" above) additional per 25mm (1\") shaft diameter increment.",
+    "uom": "25mm increment",
+    "rate": 302,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Pull out propeller for inspection and re-install (per propeller) / Propeller Diameter",
+    "description": "a. Up to 610mm (24\")",
+    "uom": null,
+    "rate": 3510,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Pull out propeller for inspection and re-install (per propeller) / Propeller Diameter",
+    "description": "b. 611mm to 1220mm (48\")",
+    "uom": null,
+    "rate": 6965,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Pull out propeller for inspection and re-install (per propeller) / Propeller Diameter",
+    "description": "c. 1221mm to 1525mm (60\")",
+    "uom": null,
+    "rate": 13310,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Pull out propeller for inspection and re-install (per propeller) / Propeller Diameter",
+    "description": "d. 1526mm to 1630mm (72\")",
+    "uom": null,
+    "rate": 16264,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Pull out propeller for inspection and re-install (per propeller) / Propeller Diameter",
+    "description": "e. 1631mm and above (72\" above) additional per 25mm (1\") shaft diameter increment.",
+    "uom": "25mm increment",
+    "rate": 302,
+    "rate_note": null
+   },
+   {
+    "sub_category": "• Surcharge for:",
+    "description": "i. CCP 3 bladed propeller",
+    "uom": null,
+    "rate": null,
+    "rate_note": "100% on the above rate"
+   },
+   {
+    "sub_category": "• Surcharge for:",
+    "description": "ii. CCP 4 bladed propeller",
+    "uom": null,
+    "rate": null,
+    "rate_note": "150% on the above rate"
+   },
+   {
+    "sub_category": "• Surcharge for:",
+    "description": "iii. Conventional 5 bladed propeller",
+    "uom": null,
+    "rate": null,
+    "rate_note": "25% on the above rate"
+   },
+   {
+    "sub_category": "• Surcharge for:",
+    "description": "iv. Applying tallow and cementing",
+    "uom": null,
+    "rate": null,
+    "rate_note": "5% on the above rate"
+   },
+   {
+    "sub_category": "• Surcharge for:",
+    "description": "v. build up and faiting propeller blade",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "• Surcharge for:",
+    "description": "vi. Removal and install back keyless propeller and / or coupling",
+    "uom": null,
+    "rate": null,
+    "rate_note": "250% on the above rate"
+   },
+   {
+    "sub_category": "• Surcharge for:",
+    "description": "vii. Crack testing",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Propeller transport from shipyard to machine shop vice versa and to check pitch and to balance statically (per propeller). / Propeller Diameter",
+    "description": "a. Up to 610mm (24\")",
+    "uom": null,
+    "rate": 2520,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Propeller transport from shipyard to machine shop vice versa and to check pitch and to balance statically (per propeller). / Propeller Diameter",
+    "description": "b. 611mm to 1220mm (48\")",
+    "uom": null,
+    "rate": 5050,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Propeller transport from shipyard to machine shop vice versa and to check pitch and to balance statically (per propeller). / Propeller Diameter",
+    "description": "c. 1221mm to 1525mm (60\")",
+    "uom": null,
+    "rate": 8355,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Propeller transport from shipyard to machine shop vice versa and to check pitch and to balance statically (per propeller). / Propeller Diameter",
+    "description": "d. 1526mm to 1630mm (72\")",
+    "uom": null,
+    "rate": 12535,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Propeller transport from shipyard to machine shop vice versa and to check pitch and to balance statically (per propeller). / Propeller Diameter",
+    "description": "e. 1631mm and above (72\" above)",
+    "uom": null,
+    "rate": 21670,
+    "rate_note": null
+   },
+   {
+    "sub_category": "• Surcharge for:",
+    "description": "i. Fixing of pitch and propeller balancing",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "• Surcharge for:",
+    "description": "ii. Propeller hub blue fitting",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "• Surcharge for:",
+    "description": "iii. Welding and machining of crack area of the propeller",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "• Surcharge for:",
+    "description": "iv. Fair up dented area of the propeller blade",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "D3. RUDDER",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "1. Measuring rudder shaft bearing clearance on both stock and pintle (per blade).",
+    "uom": null,
+    "rate": 2330,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Rudder - ship types of rudder are balance rudder, space rudder, semi-balanced skeg rudder, full skeg unbalance rudder, and transom hung rudder. Any types of rudder not mention will be as per shipyard and ship owner / representative arrangement. / Vessel Length",
+    "description": "a. Up to 15m (49.20ft)",
+    "uom": null,
+    "rate": 5170,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Rudder - ship types of rudder are balance rudder, space rudder, semi-balanced skeg rudder, full skeg unbalance rudder, and transom hung rudder. Any types of rudder not mention will be as per shipyard and ship owner / representative arrangement. / Vessel Length",
+    "description": "b. 16m to 30m (98.40ft)",
+    "uom": null,
+    "rate": 6535,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Rudder - ship types of rudder are balance rudder, space rudder, semi-balanced skeg rudder, full skeg unbalance rudder, and transom hung rudder. Any types of rudder not mention will be as per shipyard and ship owner / representative arrangement. / Vessel Length",
+    "description": "c. 31m to 45m (147.60ft)",
+    "uom": null,
+    "rate": 7016,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Rudder - ship types of rudder are balance rudder, space rudder, semi-balanced skeg rudder, full skeg unbalance rudder, and transom hung rudder. Any types of rudder not mention will be as per shipyard and ship owner / representative arrangement. / Vessel Length",
+    "description": "d. 46m to 61m (200.00 ft)",
+    "uom": null,
+    "rate": 7860,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Rudder - ship types of rudder are balance rudder, space rudder, semi-balanced skeg rudder, full skeg unbalance rudder, and transom hung rudder. Any types of rudder not mention will be as per shipyard and ship owner / representative arrangement. / Vessel Length",
+    "description": "e. 62m to 76m (249.30ft)",
+    "uom": null,
+    "rate": 8810,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Rudder - ship types of rudder are balance rudder, space rudder, semi-balanced skeg rudder, full skeg unbalance rudder, and transom hung rudder. Any types of rudder not mention will be as per shipyard and ship owner / representative arrangement. / Vessel Length",
+    "description": "f. 77m to 92m (252.56ft)",
+    "uom": null,
+    "rate": 10450,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Rudder - ship types of rudder are balance rudder, space rudder, semi-balanced skeg rudder, full skeg unbalance rudder, and transom hung rudder. Any types of rudder not mention will be as per shipyard and ship owner / representative arrangement. / Vessel Length",
+    "description": "g. 93m to 107m (305.04ft)",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Repack rudder stuffing box using vessel's packing (per box) / Vessel Length",
+    "description": "a. Up to 15m (49.20ft)",
+    "uom": null,
+    "rate": 1225,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Repack rudder stuffing box using vessel's packing (per box) / Vessel Length",
+    "description": "b. 16m to 30m (98.40ft)",
+    "uom": null,
+    "rate": 1935,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Repack rudder stuffing box using vessel's packing (per box) / Vessel Length",
+    "description": "c. 31m to 45m (147.60ft)",
+    "uom": null,
+    "rate": 2645,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Repack rudder stuffing box using vessel's packing (per box) / Vessel Length",
+    "description": "d. 46m to 61m (200.00 ft)",
+    "uom": null,
+    "rate": 3133,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Repack rudder stuffing box using vessel's packing (per box) / Vessel Length",
+    "description": "e. 62m to 76m (249.30ft)",
+    "uom": null,
+    "rate": 5275,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Repack rudder stuffing box using vessel's packing (per box) / Vessel Length",
+    "description": "f. 77m to 92m (252.56ft)",
+    "uom": null,
+    "rate": 7420,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Repack rudder stuffing box using vessel's packing (per box) / Vessel Length",
+    "description": "g. 93m to 107m (305.04ft)",
+    "uom": null,
+    "rate": 9565,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Remove rudder blade for survey and install back / Vessel Length",
+    "description": "a. Up to 15m (49.20ft)",
+    "uom": null,
+    "rate": 3931,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Remove rudder blade for survey and install back / Vessel Length",
+    "description": "b. 16m to 30m (98.40ft)",
+    "uom": null,
+    "rate": 5278,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Remove rudder blade for survey and install back / Vessel Length",
+    "description": "c. 31m to 45m (147.60ft)",
+    "uom": null,
+    "rate": 8754,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Remove rudder blade for survey and install back / Vessel Length",
+    "description": "d. 46m to 61m (200.00 ft)",
+    "uom": null,
+    "rate": 11420,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Remove rudder blade for survey and install back / Vessel Length",
+    "description": "e. 62m to 76m (249.30ft)",
+    "uom": null,
+    "rate": 13440,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Remove rudder blade for survey and install back / Vessel Length",
+    "description": "f. 77m to 92m (252.56ft)",
+    "uom": null,
+    "rate": 15460,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Remove rudder blade for survey and install back / Vessel Length",
+    "description": "g. 93m to 107m (305.04ft)",
+    "uom": null,
+    "rate": 17480,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Detach rudder quadrant or tiller arm from rudder stock to check straightness and install back. / Vessel Length",
+    "description": "a. Up to 15m (49.20ft)",
+    "uom": null,
+    "rate": 4718,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Detach rudder quadrant or tiller arm from rudder stock to check straightness and install back. / Vessel Length",
+    "description": "b. 16m to 30m (98.40ft)",
+    "uom": null,
+    "rate": 7758.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Detach rudder quadrant or tiller arm from rudder stock to check straightness and install back. / Vessel Length",
+    "description": "c. 31m to 45m (147.60ft)",
+    "uom": null,
+    "rate": 11615,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Detach rudder quadrant or tiller arm from rudder stock to check straightness and install back. / Vessel Length",
+    "description": "d. 46m to 61m (200.00 ft)",
+    "uom": null,
+    "rate": 15500,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Detach rudder quadrant or tiller arm from rudder stock to check straightness and install back. / Vessel Length",
+    "description": "e. 62m to 76m (249.30ft)",
+    "uom": null,
+    "rate": 17220,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Detach rudder quadrant or tiller arm from rudder stock to check straightness and install back. / Vessel Length",
+    "description": "f. 77m to 92m (252.56ft)",
+    "uom": null,
+    "rate": 18420,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Detach rudder quadrant or tiller arm from rudder stock to check straightness and install back. / Vessel Length",
+    "description": "g. 93m to 107m (305.04ft)",
+    "uom": null,
+    "rate": 19885,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "5. Cementing rudder flange",
+    "uom": null,
+    "rate": 2300,
+    "rate_note": null
+   },
+   {
+    "sub_category": "6. Other charge:",
+    "description": "a. Reface sleeve and bushing of rudder stock",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "6. Other charge:",
+    "description": "b. Repair by welding and machining of rudder stock",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "6. Other charge:",
+    "description": "c. Removal and renewal of worn out wood bearing using lignum vitae",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "6. Other charge:",
+    "description": "d. Crack Testing of rudder stock",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "D4. STRUT ALIGNMENT",
+  "note": null,
+  "services": [
+   {
+    "sub_category": null,
+    "description": "1. Check alignment per strut",
+    "uom": null,
+    "rate": null,
+    "rate_note": "Actual cost"
+   },
+   {
+    "sub_category": "2. Repair, realign, adjust and fix shaft strut",
+    "description": "a. bolted type arm",
+    "uom": null,
+    "rate": null,
+    "rate_note": "Actual cost"
+   },
+   {
+    "sub_category": "2. Repair, realign, adjust and fix shaft strut",
+    "description": "b. Fixed type arm",
+    "uom": null,
+    "rate": null,
+    "rate_note": "Actual cost"
+   }
+  ]
+ },
+ {
+  "name": "D5. MAIN ENGINE ALIGNMENT",
+  "note": "Main engine alignment - main engine alignment in respect wil tailshaft and engine bed (steel base) adjustment, the cost will be as per shipyard's discretion.",
+  "services": []
+ },
+ {
+  "name": "ANCHOR, CHAIN and CHAIN LOCKER",
+  "note": null,
+  "services": []
+ },
+ {
+  "name": "E1. ANCHOR",
+  "note": "Anchor - of the vessel shall be rane out from the chain locker or in drum winch",
+  "services": [
+   {
+    "sub_category": null,
+    "description": "1. Range out anchor and chain, mark chain per shot and apply paint",
+    "uom": null,
+    "rate": 5850,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Anchor Weight",
+    "description": "a. 150kg to 500kg",
+    "uom": null,
+    "rate": 9250,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Anchor Weight",
+    "description": "b. 501kg to 800kg",
+    "uom": null,
+    "rate": 12950,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Anchor Weight",
+    "description": "c. 801kg to 1000kkg",
+    "uom": null,
+    "rate": 16970,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Anchor Weight",
+    "description": "d. 1001kg to 1500kg",
+    "uom": null,
+    "rate": 22580,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Anchor Weight",
+    "description": "e. 1501kg to 2000kg",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Disconnect and connection of bitter chain / Anchor Weight",
+    "description": "a. 150kg to 500kg",
+    "uom": null,
+    "rate": 2250,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Disconnect and connection of bitter chain / Anchor Weight",
+    "description": "b. 501kg to 800kg",
+    "uom": null,
+    "rate": 2755,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Disconnect and connection of bitter chain / Anchor Weight",
+    "description": "c. 801kg to 1000kkg",
+    "uom": null,
+    "rate": 3225,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Disconnect and connection of bitter chain / Anchor Weight",
+    "description": "d. 1001kg to 1500kg",
+    "uom": null,
+    "rate": 3750,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Disconnect and connection of bitter chain / Anchor Weight",
+    "description": "e. 1501kg to 2000kg",
+    "uom": null,
+    "rate": 4625,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "3. Calbiration and report issuance",
+    "uom": null,
+    "rate": 15250,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Cleaning by sandblasting anchor and chain, and apply owner supplied paint (port/starboard) lump sum.",
+    "description": "a. below 250 GT",
+    "uom": null,
+    "rate": 15850,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "b. 251 to 500 GT",
+    "uom": null,
+    "rate": 20800,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "c. 500 GT and Above",
+    "uom": null,
+    "rate": 34680,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "E2. Chain Locker",
+  "note": "Chain locker wash down, mud cleaning and apply one of paint.",
+  "services": [
+   {
+    "sub_category": "Anchor Weight",
+    "description": "a. 150kg to 500kg",
+    "uom": null,
+    "rate": 3810,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Anchor Weight",
+    "description": "b. 501kg to 800kg",
+    "uom": null,
+    "rate": 7455,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Anchor Weight",
+    "description": "c. 801kg to 1000kkg",
+    "uom": null,
+    "rate": 10355,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Anchor Weight",
+    "description": "d. 1001kg to 1500kg",
+    "uom": null,
+    "rate": 13145,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Anchor Weight",
+    "description": "e. 1501kg to 2000kg",
+    "uom": null,
+    "rate": 16555,
+    "rate_note": null
+   },
+   {
+    "sub_category": "5. Other services",
+    "description": "a. Removal of grating in chain locker",
+    "uom": null,
+    "rate": 2650,
+    "rate_note": null
+   },
+   {
+    "sub_category": "5. Other services",
+    "description": "b. Removal of excessive mud and chipping in chain locker",
+    "uom": "SM",
+    "rate": 2685,
+    "rate_note": null
+   },
+   {
+    "sub_category": "5. Other services",
+    "description": "c. cranage for unshipping of anchor chain",
+    "uom": null,
+    "rate": null,
+    "rate_note": "See Item A.10"
+   },
+   {
+    "sub_category": "5. Other services",
+    "description": "d. Chain and anchor chipping per shot",
+    "uom": null,
+    "rate": 3675,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "F. HULL and DECK REPAIR, AND INSPECTION",
+  "note": null,
+  "services": []
+ },
+ {
+  "name": "F1. Hull Inspection",
+  "note": null,
+  "services": [
+   {
+    "sub_category": "Hull Inspection - hull inspection condition of the vessel",
+    "description": "Hammer test and inspection of hull and mark suspected weak plates",
+    "uom": null,
+    "rate": 3250,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Hull Inspection - hull inspection condition of the vessel",
+    "description": "Ultrasonic thickness gauging per spot (without class certificate)",
+    "uom": null,
+    "rate": 95,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Hull Inspection - hull inspection condition of the vessel",
+    "description": "Drill hole for plate thickness gauging and plug welding per hole",
+    "uom": null,
+    "rate": 250,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "F2. Hull and Deck Repair",
+  "note": "Hull repair - for steel hull and deck plates renewal after inspection",
+  "services": [
+   {
+    "sub_category": "1. Shell expansion plan issuance indication work done (3x copies).",
+    "description": "a. With owner supplied reference plan",
+    "uom": null,
+    "rate": 6200,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Shell expansion plan issuance indication work done (3x copies).",
+    "description": "b. New shell expansion plan",
+    "uom": null,
+    "rate": 8500,
+    "rate_note": null
+   },
+   {
+    "sub_category": "a. Re-welding wasted seams and butt weld per linear meter per pass",
+    "description": "i. Flat Welding",
+    "uom": "LM/pass",
+    "rate": 365,
+    "rate_note": null
+   },
+   {
+    "sub_category": "a. Re-welding wasted seams and butt weld per linear meter per pass",
+    "description": "ii. Horizontal Welding",
+    "uom": "LM/pass",
+    "rate": 385,
+    "rate_note": null
+   },
+   {
+    "sub_category": "a. Re-welding wasted seams and butt weld per linear meter per pass",
+    "description": "iii. Vertical Welding",
+    "uom": "LM/pass",
+    "rate": 398.25,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "b. Removal of wasted and old welds by bevel gouging",
+    "uom": "LM/pass",
+    "rate": 365,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Vessel hull repair and deck repair (steel plate supplied by the owner).",
+    "description": "- Re-plating area be minimum of 0.37 sm (4 sf) or 23.16 kg per location",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "a. Hull and deck steel flat re-plating per kg",
+    "uom": "kg",
+    "rate": 70.2,
+    "rate_note": null
+   },
+   {
+    "sub_category": "b. Surcharge for curve shape plate",
+    "description": "i. single curve per kg",
+    "uom": "kg",
+    "rate": 80.75,
+    "rate_note": null
+   },
+   {
+    "sub_category": "b. Surcharge for curve shape plate",
+    "description": "ii. Double curve per kg",
+    "uom": "kg",
+    "rate": 91.25,
+    "rate_note": null
+   },
+   {
+    "sub_category": "b. Surcharge for curve shape plate",
+    "description": "iii. Compound curve per kg",
+    "uom": "kg",
+    "rate": 101.25,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "c. Internal or enclosed area for repair per kg.",
+    "uom": "kg",
+    "rate": 84.25,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "d. Using 2nd hand plates",
+    "uom": "kg",
+    "rate": 84.25,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "e. Double plate installation per kg (minimum of 23.16 kg)",
+    "uom": "kg",
+    "rate": 52.8,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "a. up to 150 mm (6\") dia. S80 Split B.I. Pipe",
+    "uom": "LM",
+    "rate": 1250,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "b. up to 250 mm (10\") dia. S80 Splt B.I. Pipe",
+    "uom": "LM",
+    "rate": 1710,
+    "rate_note": null
+   },
+   {
+    "sub_category": "c.Surcharge;",
+    "description": "i. for B.I. Pipe thickness excess of S80",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "c.Surcharge;",
+    "description": "ii. For fabrication and installation of half-moon plate inside fender.",
+    "uom": null,
+    "rate": null,
+    "rate_note": null
+   },
+   {
+    "sub_category": "c.Surcharge;",
+    "description": "iii. For splitting the B.I. Pipe",
+    "uom": "LM",
+    "rate": 1500,
+    "rate_note": null
+   },
+   {
+    "sub_category": "c.Surcharge;",
+    "description": "iv. For cement application",
+    "uom": "LM",
+    "rate": 955,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "a. up to 100 mm (4\") angle bar",
+    "uom": "LM",
+    "rate": 1102.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "b. up to 150 mm (6\") angle bar",
+    "uom": "LM",
+    "rate": 2030,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "c. 38 mm to 50 mm dia CRS",
+    "uom": "LM",
+    "rate": 3655,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "F3. Internal Hull and Deck Framing Repair",
+  "note": "Internal hull and deck framing repair - renewal of internal framing and welding be in chain and staggered.",
+  "services": [
+   {
+    "sub_category": "Re-framing internal hull and deck frames",
+    "description": "a. up to 50 mm (2\") angle / flat bar",
+    "uom": "LM",
+    "rate": 625,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Re-framing internal hull and deck frames",
+    "description": "b. up to 100 mm (4\") angle / flat bar",
+    "uom": "LM",
+    "rate": 750,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Re-framing internal hull and deck frames",
+    "description": "c. up to 150 mm (6\") angle / flat bar",
+    "uom": "LM",
+    "rate": 805,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Re-framing internal hull and deck frames",
+    "description": "d. up to 200 mm (8\") angle / flat bar",
+    "uom": "LM",
+    "rate": 906,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Re-framing internal hull and deck frames",
+    "description": "e. up to 210 mm (10\") T-bar, bent angle bar",
+    "uom": "LM",
+    "rate": 1476,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Re-framing internal hull and deck frames",
+    "description": "f. up to 457 mm (18\") T-bar, bent angle bar",
+    "uom": "LM",
+    "rate": 2405,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Re-framing internal hull and deck frames",
+    "description": "g. up to 600 mm (24\") T-bar, bent angle bar",
+    "uom": "LM",
+    "rate": 2605,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Fabrication of frames (T-bar and Bent angle)",
+    "description": "a. up to 150 mm (6\") web",
+    "uom": "LM",
+    "rate": 460,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Fabrication of frames (T-bar and Bent angle)",
+    "description": "b. up to 300 mm (12\") web",
+    "uom": "LM",
+    "rate": 523,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Fabrication of frames (T-bar and Bent angle)",
+    "description": "c. up to 457 mm (18\") web",
+    "uom": "LM",
+    "rate": 1260,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Fabrication of frames (T-bar and Bent angle)",
+    "description": "c. up to 600 mm (24\") web",
+    "uom": "LM",
+    "rate": 2437,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "F4. PIPING WORKS",
+  "note": "Piping works - apply on all steel and galvanized pipes for fresh water, fuel oil, ballast, sewage, cargo piping system, and hydraulics. Aluminum and stainless pipes including FRP pipes will be charge separately.",
+  "services": [
+   {
+    "sub_category": "1. Pipe Diameter (nominal size)",
+    "description": "Up to 25mm (1\") dia",
+    "uom": "LM",
+    "rate": 350,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Pipe Diameter (nominal size)",
+    "description": "38mm (1 1/4\") to 50mm (2\") dia",
+    "uom": "LM",
+    "rate": 553.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Pipe Diameter (nominal size)",
+    "description": "63mm (2 1/2\") to 75mm (3\") dia",
+    "uom": "LM",
+    "rate": 941,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Pipe Diameter (nominal size)",
+    "description": "88mm (3 1/2\") to 100mm (4\") dia",
+    "uom": "LM",
+    "rate": 1218.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Pipe Diameter (nominal size)",
+    "description": "127mm (5\") dia",
+    "uom": "LM",
+    "rate": 1841,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Pipe Diameter (nominal size)",
+    "description": "150mm (6\") dia",
+    "uom": "LM",
+    "rate": 2833,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Pipe Diameter (nominal size)",
+    "description": "200mm (8\") dia",
+    "uom": "LM",
+    "rate": 4268.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Pipe Diameter (nominal size)",
+    "description": "250mm (10\") dia",
+    "uom": "LM",
+    "rate": 6404,
+    "rate_note": null
+   },
+   {
+    "sub_category": "1. Pipe Diameter (nominal size)",
+    "description": "300mm (12\") dia",
+    "uom": "LM",
+    "rate": 9635.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Elbow Diameter (per piece)",
+    "description": "Up to 25mm (1\") dia",
+    "uom": null,
+    "rate": 230,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Elbow Diameter (per piece)",
+    "description": "38mm (1 1/4\") to 50mm (2\") dia",
+    "uom": null,
+    "rate": 365,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Elbow Diameter (per piece)",
+    "description": "63mm (2 1/2\") to 75mm (3\") dia",
+    "uom": null,
+    "rate": 620.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Elbow Diameter (per piece)",
+    "description": "88mm (3 1/2\") to 100mm (4\") dia",
+    "uom": null,
+    "rate": 805,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Elbow Diameter (per piece)",
+    "description": "127mm (5\") dia",
+    "uom": null,
+    "rate": 1168,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Elbow Diameter (per piece)",
+    "description": "150mm (6\") dia",
+    "uom": null,
+    "rate": 1865.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Elbow Diameter (per piece)",
+    "description": "200mm (8\") dia",
+    "uom": null,
+    "rate": 2816.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Elbow Diameter (per piece)",
+    "description": "250mm (10\") dia",
+    "uom": null,
+    "rate": 4226,
+    "rate_note": null
+   },
+   {
+    "sub_category": "2. Elbow Diameter (per piece)",
+    "description": "300mm (12\") dia",
+    "uom": null,
+    "rate": 6339.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Flanges in pipe nominal diameter (per piece)",
+    "description": "Up to 25mm (1\") dia",
+    "uom": null,
+    "rate": 230,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Flanges in pipe nominal diameter (per piece)",
+    "description": "38mm (1 1/4\") to 50mm (2\") dia",
+    "uom": null,
+    "rate": 365,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Flanges in pipe nominal diameter (per piece)",
+    "description": "63mm (2 1/2\") to 75mm (3\") dia",
+    "uom": null,
+    "rate": 620.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Flanges in pipe nominal diameter (per piece)",
+    "description": "88mm (3 1/2\") to 100mm (4\") dia",
+    "uom": null,
+    "rate": 805,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Flanges in pipe nominal diameter (per piece)",
+    "description": "127mm (5\") dia",
+    "uom": null,
+    "rate": 1168,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Flanges in pipe nominal diameter (per piece)",
+    "description": "150mm (6\") dia",
+    "uom": null,
+    "rate": 1865.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Flanges in pipe nominal diameter (per piece)",
+    "description": "200mm (8\") dia",
+    "uom": null,
+    "rate": 2816.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Flanges in pipe nominal diameter (per piece)",
+    "description": "250mm (10\") dia",
+    "uom": null,
+    "rate": 4226,
+    "rate_note": null
+   },
+   {
+    "sub_category": "3. Flanges in pipe nominal diameter (per piece)",
+    "description": "300mm (12\") dia",
+    "uom": null,
+    "rate": 6339.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "4. Valve in pipe diameter (per piece) - referes flange type gate valve, ball valve, butterfly valve, check valve, and other valves that are flange type. Other valves which are pneumatic or electrical / electronic operated will be charge separately.",
+    "description": "Up to 25mm (1\") dia",
+    "uom": null,
+    "rate": 306,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "38mm (1 1/4\") to 50mm (2\") dia",
+    "uom": null,
+    "rate": 486.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "63mm (2 1/2\") to 75mm (3\") dia",
+    "uom": null,
+    "rate": 827,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "88mm (3 1/2\") to 100mm (4\") dia",
+    "uom": null,
+    "rate": 1072.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "127mm (5\") dia",
+    "uom": null,
+    "rate": 1626.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "150mm (6\") dia",
+    "uom": null,
+    "rate": 2494.25,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "200mm (8\") dia",
+    "uom": null,
+    "rate": 3755.75,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "250mm (10\") dia",
+    "uom": null,
+    "rate": 5633.75,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "300mm (12\") dia",
+    "uom": null,
+    "rate": 8452.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "5. Other Surcharge",
+    "description": "a. for gasket",
+    "uom": "pc",
+    "rate": 75,
+    "rate_note": null
+   },
+   {
+    "sub_category": "5. Other Surcharge",
+    "description": "b. for internal piping works",
+    "uom": null,
+    "rate": null,
+    "rate_note": "35% on the above rates"
+   },
+   {
+    "sub_category": "5. Other Surcharge",
+    "description": "c. for fabrication of fittings",
+    "uom": null,
+    "rate": null,
+    "rate_note": "20% on the above rates"
+   },
+   {
+    "sub_category": "5. Other Surcharge",
+    "description": "d. for 2nd hand materials",
+    "uom": null,
+    "rate": null,
+    "rate_note": "20% on the above rates"
+   },
+   {
+    "sub_category": "5. Other Surcharge",
+    "description": "e. bending of pipes",
+    "uom": null,
+    "rate": null,
+    "rate_note": "50% on the above rates"
+   },
+   {
+    "sub_category": "5. Other Surcharge",
+    "description": "f. in way for access",
+    "uom": null,
+    "rate": null,
+    "rate_note": "As actual"
+   },
+   {
+    "sub_category": "5. Other Surcharge",
+    "description": "g. for schedule 80 pipes",
+    "uom": null,
+    "rate": null,
+    "rate_note": "30% on the above rates"
+   },
+   {
+    "sub_category": "5. Other Surcharge",
+    "description": "h. for stainless steel pipes",
+    "uom": null,
+    "rate": null,
+    "rate_note": "100% on the above rates"
+   },
+   {
+    "sub_category": "Sea valves, sea chest and strainer - removal, overhauling and hydro test valves. Parts and paint to be used will be on the Owner supply or as per agreement between and.or owner representative.",
+    "description": "Up to 25mm (1\") dia",
+    "uom": "unit",
+    "rate": 1310,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "38mm (1 1/4\") to 50mm (2\") dia",
+    "uom": "unit",
+    "rate": 1780,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "63mm (2 1/2\") to 75mm (3\") dia",
+    "uom": "unit",
+    "rate": 2650.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "88mm (3 1/2\") to 100mm (4\") dia",
+    "uom": "unit",
+    "rate": 3158,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "127mm (5\") dia",
+    "uom": "unit",
+    "rate": 3925,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "150mm (6\") dia",
+    "uom": "unit",
+    "rate": 4595,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "200mm (8\") dia",
+    "uom": "unit",
+    "rate": 5765,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "250mm (10\") dia",
+    "uom": "unit",
+    "rate": 7150,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "300mm (12\") dia",
+    "uom": "unit",
+    "rate": 8895,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Sea chest and strainer, removal, install back, cleaning and painting (owner's paint), excludes repair and renewal of fasteners. In square meter per location",
+    "description": "Up to 0.25 sm",
+    "uom": "location",
+    "rate": 2590,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "0.26 to 0.50 sm",
+    "uom": "location",
+    "rate": 2985,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "0.51 to 0.75 sm",
+    "uom": "location",
+    "rate": 4095,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "0.76 to 1.00 sm",
+    "uom": "location",
+    "rate": 6125,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "1.01 to 1.25 sm",
+    "uom": "location",
+    "rate": 8585.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Over 1.25 sm",
+    "uom": "location",
+    "rate": 13355,
+    "rate_note": null
+   }
+  ]
+ },
+ {
+  "name": "G. ROYALTY CHARGES",
+  "note": null,
+  "services": [
+   {
+    "sub_category": "Hot Works",
+    "description": "a. Renewal of thin and deteriorated on deck and above plating and frames. Rate per weight of materials",
+    "uom": "kg",
+    "rate": 18.5,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Hot Works",
+    "description": "b. Welding seams",
+    "uom": "LM",
+    "rate": 105.85,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Carpentry Works",
+    "description": "a. Removal and renewal of damage carpentry or joinery works. Rate per SM",
+    "uom": "SM",
+    "rate": 158,
+    "rate_note": null
+   },
+   {
+    "sub_category": "Carpentry Works",
+    "description": "b. Removal and renewal of damage frames. Rate per Bd ft",
+    "uom": "Bft",
+    "rate": 16.8,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Painting",
+    "uom": "SM coat",
+    "rate": 80.75,
+    "rate_note": null
+   },
+   {
+    "sub_category": null,
+    "description": "Surface preparation : using power tool and/or manpower",
+    "uom": "SM",
+    "rate": 125,
+    "rate_note": null
+   }
+  ]
+ }
+]
