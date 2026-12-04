@@ -9,13 +9,12 @@ use Illuminate\Http\Request;
 
 class ProjectServiceController extends Controller
 {
-    /** Add a tariff service to a project (rate is copied from the master list, but can be overridden). */
+    /** Add a tariff service to a project. The rate is always copied from the master list. */
     public function store(Request $request, Project $project)
     {
         $data = $request->validate([
             'service_id'    => ['required', 'exists:services,id'],
             'qty'           => ['required', 'numeric', 'min:0'],
-            'rate'          => ['nullable', 'numeric', 'min:0'],
             'planned_start' => ['required', 'date'],
             'planned_end'   => ['required', 'date', 'after_or_equal:planned_start'],
         ]);
@@ -28,7 +27,7 @@ class ProjectServiceController extends Controller
             'description'   => $service->label,
             'uom'           => $service->uom,
             'qty'           => $data['qty'],
-            'rate'          => $data['rate'] ?? $service->rate ?? 0,
+            'rate'          => $service->rate ?? 0,   // always from the tariff, never from the form
             'planned_start' => $data['planned_start'],
             'planned_end'   => $data['planned_end'],
             'sort_order'    => ($project->services()->max('sort_order') ?? 0) + 10,
@@ -37,12 +36,11 @@ class ProjectServiceController extends Controller
         return back()->with('status', 'Service added to the project.');
     }
 
-    /** Update planning (baseline) and actual progress of one service line. */
+    /** Update planning (baseline) and actual progress of one service line. The rate is not editable here. */
     public function update(Request $request, ProjectService $projectService)
     {
         $data = $request->validate([
             'qty'              => ['required', 'numeric', 'min:0'],
-            'rate'             => ['required', 'numeric', 'min:0'],
             'planned_start'    => ['required', 'date'],
             'planned_end'      => ['required', 'date', 'after_or_equal:planned_start'],
             'actual_start'     => ['nullable', 'date'],
@@ -62,7 +60,7 @@ class ProjectServiceController extends Controller
             $data['actual_start'] = now()->toDateString();
         }
 
-        $projectService->update($data);
+        $projectService->update($data);   // rate keeps its saved value
 
         return back()->with('status', 'Progress saved.');
     }
