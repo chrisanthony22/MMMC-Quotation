@@ -45,7 +45,7 @@
             <div class="text-sm font-medium mb-2" id="addPickedLabel"></div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <label class="block text-sm">Quantity <span id="addUom" class="text-slate-500"></span><input name="qty" id="addQty" type="number" step="0.01" min="0" value="1" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
-                <label class="block text-sm">Rate (₱)<input name="rate" id="addRate" type="number" step="0.01" min="0" class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
+                <label class="block text-sm">Rate (₱) <span class="text-slate-400">(from tariff)</span><input id="addRate" type="number" step="0.01" readonly tabindex="-1" class="mt-1 w-full h-10 rounded-md border border-slate-300 bg-slate-100 text-slate-600 px-3 cursor-not-allowed"></label>
                 <label class="block text-sm">Planned start<input name="planned_start" id="addStart" type="date" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
                 <label class="block text-sm">Planned finish<input name="planned_end" id="addEnd" type="date" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
             </div>
@@ -81,7 +81,7 @@
         </fieldset>
         <div class="grid grid-cols-2 gap-3">
             <label class="block text-sm">Quantity<input name="qty" id="eQty" type="number" step="0.01" min="0" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
-            <label class="block text-sm">Rate (₱)<input name="rate" id="eRate" type="number" step="0.01" min="0" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
+            <label class="block text-sm">Rate (₱) <span class="text-slate-400">(from tariff)</span><input id="eRate" type="number" step="0.01" readonly tabindex="-1" class="mt-1 w-full h-10 rounded-md border border-slate-300 bg-slate-100 text-slate-600 px-3 cursor-not-allowed"></label>
         </div>
         <div class="flex items-center justify-between rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
             <span class="text-slate-600">Computation: <span id="eCalc" class="tabular-nums"></span></span>
@@ -282,7 +282,7 @@ addList.addEventListener('click', e => {
     const s = CATALOG.find(x => x.id == b.dataset.id);
     addServiceId.value = s.id; addPickedLabel.textContent = s.category + ' — ' + s.label;
     addUom.textContent = s.uom ? '(' + s.uom + ')' : ''; addRate.value = s.rate ?? '';
-    addNote.textContent = s.rate === null ? 'This tariff line has no fixed rate (' + (s.note || 'actual cost') + '). Enter the agreed rate or leave blank for ₱0.' : 'Rate is copied from the tariff. Changing it here only affects this project.';
+    addNote.textContent = s.rate === null ? 'This tariff line has no fixed rate (' + (s.note || 'actual cost') + '). It will be added at ₱0.00. Set a rate under Services & rates first if needed.' : 'Rate is fixed from the tariff. To change it, edit it under Services & rates.';
     if (!addStart.value) { addStart.value = PROJECT.start; addEnd.value = PROJECT.start; }
     addPicked.classList.remove('hidden'); addSubmit.disabled = false;
     calcAdd();
