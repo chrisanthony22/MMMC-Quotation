@@ -28,7 +28,7 @@
     </div>
 @else
     <div class="bg-white rounded-lg border border-slate-200 overflow-hidden flex" id="gantt">
-        <div id="gLeft" class="shrink-0 border-r-2 border-slate-300" style="width:600px"></div>
+        <div id="gLeft" class="shrink-0 border-r-2 border-slate-300" style="width:840px"></div>
         <div id="gRight" class="overflow-x-auto flex-1"></div>
     </div>
 @endif
@@ -44,10 +44,14 @@
         <div id="addPicked" class="hidden mt-3">
             <div class="text-sm font-medium mb-2" id="addPickedLabel"></div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                <label class="block text-sm">Quantity <span id="addUom" class="text-slate-500"></span><input name="qty" type="number" step="0.01" min="0" value="1" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
+                <label class="block text-sm">Quantity <span id="addUom" class="text-slate-500"></span><input name="qty" id="addQty" type="number" step="0.01" min="0" value="1" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
                 <label class="block text-sm">Rate (₱)<input name="rate" id="addRate" type="number" step="0.01" min="0" class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
                 <label class="block text-sm">Planned start<input name="planned_start" id="addStart" type="date" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
                 <label class="block text-sm">Planned finish<input name="planned_end" id="addEnd" type="date" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
+            </div>
+            <div class="mt-3 flex items-center justify-between rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
+                <span class="text-slate-600">Computation: <span id="addCalc" class="tabular-nums"></span></span>
+                <span>Total: <b id="addTotal" class="tabular-nums"></b></span>
             </div>
             <p class="text-xs text-slate-500 mt-1" id="addNote"></p>
         </div>
@@ -79,6 +83,10 @@
             <label class="block text-sm">Quantity<input name="qty" id="eQty" type="number" step="0.01" min="0" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
             <label class="block text-sm">Rate (₱)<input name="rate" id="eRate" type="number" step="0.01" min="0" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
         </div>
+        <div class="flex items-center justify-between rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
+            <span class="text-slate-600">Computation: <span id="eCalc" class="tabular-nums"></span></span>
+            <span>Total: <b id="eTotal" class="tabular-nums"></b></span>
+        </div>
         <label class="block text-sm">Remarks<textarea name="remarks" id="eRem" rows="2" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"></textarea></label>
         <div class="flex items-center justify-between pt-2">
             <button type="submit" form="delForm" class="h-10 px-3 text-sm text-red-700 hover:underline">Remove from project</button>
@@ -99,7 +107,11 @@ const CATALOG = @json($catalog);
 const PROJECT = { start: '{{ $project->planned_start->toDateString() }}', end: '{{ $project->planned_end->toDateString() }}' };
 
 const MS = 86400000, DAY = 28, ROW = 52, HEAD = 56;
+/* Left table columns: Service | Planned | Actual | Qty | Rate | Total | Done */
+const GRID = 'minmax(0,1fr) 92px 112px 48px 84px 100px 38px';
 const peso = n => '₱' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = n => Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const qtyFmt = n => Number(n || 0).toLocaleString('en-PH', { maximumFractionDigits: 2 });
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const D = s => (s ? new Date(s + 'T00:00:00') : null);
 const ymd = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
@@ -138,11 +150,13 @@ function varianceText(t, st) {
     if (st === 'overdue') return diffDays(today, D(t.ps)) + 'd past planned start';
     return 'starts ' + short(t.ps);
 }
+/* line total: use the server's total, fall back to qty x rate */
+const lineTotal = t => (t.total !== undefined && t.total !== null ? Number(t.total) : Number(t.qty || 0) * Number(t.rate || 0));
 
 /* ---------- Summary + legend ---------- */
 (function summary() {
     const el = document.getElementById('summary');
-    const w = t => (t.total > 0 ? t.total : 1);
+    const w = t => (lineTotal(t) > 0 ? lineTotal(t) : 1);
     const sw = TASKS.reduce((a, t) => a + w(t), 0) || 1;
     const plan = TASKS.reduce((a, t) => a + w(t) * expected(t), 0) / sw;
     const act = TASKS.reduce((a, t) => a + w(t) * t.pct, 0) / sw;
@@ -150,7 +164,7 @@ function varianceText(t, st) {
     const lateCount = TASKS.filter(t => ['behind', 'overdue', 'late'].includes(statusOf(t))).length;
     const card = (k, v, sub) => `<div class="bg-white rounded-lg border border-slate-200 px-4 py-3"><div class="text-xs text-slate-500">${k}</div><div class="text-xl font-semibold tabular-nums">${v}</div><div class="text-xs text-slate-500">${sub}</div></div>`;
     el.innerHTML =
-        card('Project value', peso(TASKS.reduce((a, t) => a + t.total, 0)), TASKS.length + ' service line' + (TASKS.length === 1 ? '' : 's')) +
+        card('Project value', peso(TASKS.reduce((a, t) => a + lineTotal(t), 0)), TASKS.length + ' service line' + (TASKS.length === 1 ? '' : 's')) +
         card('Planned progress today', Math.round(plan) + '%', 'weighted by value') +
         card('Actual progress', Math.round(act) + '%', gap >= -5 ? 'on schedule' : Math.abs(gap) + '% behind plan') +
         card('Needs attention', lateCount, 'late, behind or overdue');
@@ -196,10 +210,13 @@ function renderGantt() {
     TASKS.forEach((t, i) => {
         const st = statusOf(t), S = STATUS[st], top = i * ROW;
         leftRows += `<button type="button" data-i="${i}" class="grid w-full text-left items-center gap-2 px-3 border-b border-slate-100 hover:bg-hull-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-hull-700"
-              style="height:${ROW}px;grid-template-columns:minmax(0,1fr) 92px 112px 38px">
+              style="height:${ROW}px;grid-template-columns:${GRID}">
             <span class="min-w-0"><span class="block text-[11px] text-slate-500 truncate">${esc(t.category)}</span><span class="block text-sm truncate" title="${esc(t.name)}">${esc(t.name)}</span></span>
             <span class="text-xs tabular-nums text-slate-600">${short(t.ps)} – ${short(t.pe)}</span>
             <span class="text-xs tabular-nums"><span class="block text-slate-700">${short(t.as)} – ${t.ae ? short(t.ae) : (t.as ? 'ongoing' : '—')}</span><span class="block font-medium" style="color:${S.color}">${varianceText(t, st)}</span></span>
+            <span class="text-xs tabular-nums text-right text-slate-700">${qtyFmt(t.qty)}</span>
+            <span class="text-xs tabular-nums text-right text-slate-700">${money(t.rate)}</span>
+            <span class="text-xs tabular-nums text-right font-semibold text-slate-800">${money(lineTotal(t))}</span>
             <span class="text-sm tabular-nums text-right font-medium">${t.pct}%</span></button>`;
 
         const ps = D(t.ps), pe = D(t.pe);
@@ -218,7 +235,7 @@ function renderGantt() {
     });
 
     const todayLine = showToday ? `<div class="absolute top-0 bottom-0 z-10 pointer-events-none" style="left:${X(today) + DAY / 2 - 1}px;width:2px;background:#dc2626"></div>` : '';
-    left.innerHTML = `<div style="height:${HEAD}px" class="flex items-end px-3 pb-1.5 text-xs font-medium text-slate-600 border-b-2 border-slate-300 bg-hull-100"><div style="display:grid;grid-template-columns:minmax(0,1fr) 92px 112px 38px;gap:8px;width:100%"><span>Service</span><span>Planned</span><span>Actual</span><span class="text-right">Done</span></div></div>${leftRows}`;
+    left.innerHTML = `<div style="height:${HEAD}px" class="flex items-end px-3 pb-1.5 text-xs font-medium text-slate-600 border-b-2 border-slate-300 bg-hull-100"><div style="display:grid;grid-template-columns:${GRID};gap:8px;width:100%"><span>Service</span><span>Planned</span><span>Actual</span><span class="text-right">Qty</span><span class="text-right">Rate (₱)</span><span class="text-right">Total (₱)</span><span class="text-right">Done</span></div></div>${leftRows}`;
     right.innerHTML = `<div style="width:${W}px">${header}<div class="relative" style="height:${TASKS.length * ROW}px">${weekend}${bars}${todayLine}</div></div>`;
 
     left.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openEdit(TASKS[b.dataset.i])));
@@ -227,17 +244,30 @@ function renderGantt() {
 }
 
 /* ---------- Edit dialog ---------- */
+function calcEdit() {
+    const q = parseFloat(eQty.value) || 0, r = parseFloat(eRate.value) || 0;
+    eCalc.textContent = qtyFmt(q) + ' × ' + money(r) + ' = ' + money(q * r);
+    eTotal.textContent = peso(q * r);
+}
 function openEdit(t) {
     editForm.action = t.updateUrl; delForm.action = t.deleteUrl;
     editName.textContent = t.category + ' — ' + t.name;
     ePs.value = t.ps; ePe.value = t.pe; eAs.value = t.as || ''; eAe.value = t.ae || '';
     ePct.value = t.pct; ePctOut.textContent = t.pct + '%'; eQty.value = t.qty; eRate.value = t.rate; eRem.value = t.remarks || '';
+    calcEdit();
     editDialog.showModal();
 }
 ePct.addEventListener('input', () => { ePctOut.textContent = ePct.value + '%'; });
+eQty.addEventListener('input', calcEdit);
+eRate.addEventListener('input', calcEdit);
 eAe.addEventListener('change', () => { if (eAe.value) { ePct.value = 100; ePctOut.textContent = '100%'; if (!eAs.value) eAs.value = ePs.value; } });
 
 /* ---------- Add dialog ---------- */
+function calcAdd() {
+    const q = parseFloat(addQty.value) || 0, r = parseFloat(addRate.value) || 0;
+    addCalc.textContent = qtyFmt(q) + ' × ' + money(r) + ' = ' + money(q * r);
+    addTotal.textContent = peso(q * r);
+}
 function renderCatalog() {
     const q = addSearch.value.trim().toLowerCase();
     const hits = CATALOG.filter(s => !q || (s.label + ' ' + s.category).toLowerCase().includes(q));
@@ -255,8 +285,11 @@ addList.addEventListener('click', e => {
     addNote.textContent = s.rate === null ? 'This tariff line has no fixed rate (' + (s.note || 'actual cost') + '). Enter the agreed rate or leave blank for ₱0.' : 'Rate is copied from the tariff. Changing it here only affects this project.';
     if (!addStart.value) { addStart.value = PROJECT.start; addEnd.value = PROJECT.start; }
     addPicked.classList.remove('hidden'); addSubmit.disabled = false;
+    calcAdd();
 });
 addSearch.addEventListener('input', renderCatalog);
+addQty.addEventListener('input', calcAdd);
+addRate.addEventListener('input', calcAdd);
 addStart.addEventListener('change', () => { if (!addEnd.value || addEnd.value < addStart.value) addEnd.value = addStart.value; });
 function openAdd() { renderCatalog(); addDialog.showModal(); addSearch.focus(); }
 
