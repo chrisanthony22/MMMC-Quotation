@@ -347,7 +347,7 @@
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "MOORING AND UNMOORING",
     "description": "Twin screw tugboat",
     "uom": null,
     "rate": null,
@@ -600,21 +600,21 @@
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Cranage (minimum of 2 hrs. fractional considered an hour)",
     "description": "Cover charges for own equipment if owner (for sub-con)",
     "uom": "Unit / Day",
     "rate": 1200,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Cranage (minimum of 2 hrs. fractional considered an hour)",
     "description": "Rental for Jack Hammer",
     "uom": "Hr",
     "rate": 2500,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Cranage (minimum of 2 hrs. fractional considered an hour)",
     "description": "Boom Truck (3-4 toner)",
     "uom": "Hr",
     "rate": 4000,
@@ -722,14 +722,14 @@
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "8. Wet Abrasive blast (WAB) cleaning process (minimum of 22 square meters) in accordance of Swedish SA standard classificatoin and NACE (National Association of Corrosion Engineer) for surface finish level.",
     "description": "b. Commercial blasting WAB (SA 2, spot blasting) surface level",
     "uom": "SM",
     "rate": 565.5,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "8. Wet Abrasive blast (WAB) cleaning process (minimum of 22 square meters) in accordance of Swedish SA standard classificatoin and NACE (National Association of Corrosion Engineer) for surface finish level.",
     "description": "c. Near white blasting WAB (SA 2.5, bare metal) surface level",
     "uom": "SM",
     "rate": 610.8,
@@ -743,28 +743,28 @@
     "rate_note": "All prevailing cost"
    },
    {
-    "sub_category": null,
+    "sub_category": "9. Surchage on all internal tank surface area cleaning (rate depending the condition of the tank)",
     "description": "b. ballast tank",
     "uom": null,
     "rate": null,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "9. Surchage on all internal tank surface area cleaning (rate depending the condition of the tank)",
     "description": "c. Fuel oil tank",
     "uom": null,
     "rate": null,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "9. Surchage on all internal tank surface area cleaning (rate depending the condition of the tank)",
     "description": "d. Cargo tank",
     "uom": null,
     "rate": null,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "9. Surchage on all internal tank surface area cleaning (rate depending the condition of the tank)",
     "description": "e. Any other tanks for subject for rust or other debris for clearing",
     "uom": null,
     "rate": null,
@@ -861,14 +861,14 @@
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "a. Bolted type",
     "description": "b. Welded Type",
     "uom": "pc",
     "rate": 390,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "a. Bolted type",
     "description": "c. Installation on metal srap guard for anti-theft, 2pc / anode",
     "uom": "anode",
     "rate": 850,
@@ -1834,14 +1834,14 @@
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "4. Cleaning by sandblasting anchor and chain, and apply owner supplied paint (port/starboard) lump sum.",
     "description": "b. 251 to 500 GT",
     "uom": null,
     "rate": 20800,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "4. Cleaning by sandblasting anchor and chain, and apply owner supplied paint (port/starboard) lump sum.",
     "description": "c. 500 GT and Above",
     "uom": null,
     "rate": 34680,
@@ -2401,56 +2401,56 @@
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "4. Valve in pipe diameter (per piece) - referes flange type gate valve, ball valve, butterfly valve, check valve, and other valves that are flange type. Other valves which are pneumatic or electrical / electronic operated will be charge separately.",
     "description": "38mm (1 1/4\") to 50mm (2\") dia",
     "uom": null,
     "rate": 486.5,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "4. Valve in pipe diameter (per piece) - referes flange type gate valve, ball valve, butterfly valve, check valve, and other valves that are flange type. Other valves which are pneumatic or electrical / electronic operated will be charge separately.",
     "description": "63mm (2 1/2\") to 75mm (3\") dia",
     "uom": null,
     "rate": 827,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "4. Valve in pipe diameter (per piece) - referes flange type gate valve, ball valve, butterfly valve, check valve, and other valves that are flange type. Other valves which are pneumatic or electrical / electronic operated will be charge separately.",
     "description": "88mm (3 1/2\") to 100mm (4\") dia",
     "uom": null,
     "rate": 1072.5,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "4. Valve in pipe diameter (per piece) - referes flange type gate valve, ball valve, butterfly valve, check valve, and other valves that are flange type. Other valves which are pneumatic or electrical / electronic operated will be charge separately.",
     "description": "127mm (5\") dia",
     "uom": null,
     "rate": 1626.5,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "4. Valve in pipe diameter (per piece) - referes flange type gate valve, ball valve, butterfly valve, check valve, and other valves that are flange type. Other valves which are pneumatic or electrical / electronic operated will be charge separately.",
     "description": "150mm (6\") dia",
     "uom": null,
     "rate": 2494.25,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "4. Valve in pipe diameter (per piece) - referes flange type gate valve, ball valve, butterfly valve, check valve, and other valves that are flange type. Other valves which are pneumatic or electrical / electronic operated will be charge separately.",
     "description": "200mm (8\") dia",
     "uom": null,
     "rate": 3755.75,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "4. Valve in pipe diameter (per piece) - referes flange type gate valve, ball valve, butterfly valve, check valve, and other valves that are flange type. Other valves which are pneumatic or electrical / electronic operated will be charge separately.",
     "description": "250mm (10\") dia",
     "uom": null,
     "rate": 5633.75,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "4. Valve in pipe diameter (per piece) - referes flange type gate valve, ball valve, butterfly valve, check valve, and other valves that are flange type. Other valves which are pneumatic or electrical / electronic operated will be charge separately.",
     "description": "300mm (12\") dia",
     "uom": null,
     "rate": 8452.5,
@@ -2520,56 +2520,56 @@
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Sea valves, sea chest and strainer - removal, overhauling and hydro test valves. Parts and paint to be used will be on the Owner supply or as per agreement between and.or owner representative.",
     "description": "38mm (1 1/4\") to 50mm (2\") dia",
     "uom": "unit",
     "rate": 1780,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Sea valves, sea chest and strainer - removal, overhauling and hydro test valves. Parts and paint to be used will be on the Owner supply or as per agreement between and.or owner representative.",
     "description": "63mm (2 1/2\") to 75mm (3\") dia",
     "uom": "unit",
     "rate": 2650.5,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Sea valves, sea chest and strainer - removal, overhauling and hydro test valves. Parts and paint to be used will be on the Owner supply or as per agreement between and.or owner representative.",
     "description": "88mm (3 1/2\") to 100mm (4\") dia",
     "uom": "unit",
     "rate": 3158,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Sea valves, sea chest and strainer - removal, overhauling and hydro test valves. Parts and paint to be used will be on the Owner supply or as per agreement between and.or owner representative.",
     "description": "127mm (5\") dia",
     "uom": "unit",
     "rate": 3925,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Sea valves, sea chest and strainer - removal, overhauling and hydro test valves. Parts and paint to be used will be on the Owner supply or as per agreement between and.or owner representative.",
     "description": "150mm (6\") dia",
     "uom": "unit",
     "rate": 4595,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Sea valves, sea chest and strainer - removal, overhauling and hydro test valves. Parts and paint to be used will be on the Owner supply or as per agreement between and.or owner representative.",
     "description": "200mm (8\") dia",
     "uom": "unit",
     "rate": 5765,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Sea valves, sea chest and strainer - removal, overhauling and hydro test valves. Parts and paint to be used will be on the Owner supply or as per agreement between and.or owner representative.",
     "description": "250mm (10\") dia",
     "uom": "unit",
     "rate": 7150,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Sea valves, sea chest and strainer - removal, overhauling and hydro test valves. Parts and paint to be used will be on the Owner supply or as per agreement between and.or owner representative.",
     "description": "300mm (12\") dia",
     "uom": "unit",
     "rate": 8895,
@@ -2583,35 +2583,35 @@
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Sea chest and strainer, removal, install back, cleaning and painting (owner's paint), excludes repair and renewal of fasteners. In square meter per location",
     "description": "0.26 to 0.50 sm",
     "uom": "location",
     "rate": 2985,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Sea chest and strainer, removal, install back, cleaning and painting (owner's paint), excludes repair and renewal of fasteners. In square meter per location",
     "description": "0.51 to 0.75 sm",
     "uom": "location",
     "rate": 4095,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Sea chest and strainer, removal, install back, cleaning and painting (owner's paint), excludes repair and renewal of fasteners. In square meter per location",
     "description": "0.76 to 1.00 sm",
     "uom": "location",
     "rate": 6125,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Sea chest and strainer, removal, install back, cleaning and painting (owner's paint), excludes repair and renewal of fasteners. In square meter per location",
     "description": "1.01 to 1.25 sm",
     "uom": "location",
     "rate": 8585.5,
     "rate_note": null
    },
    {
-    "sub_category": null,
+    "sub_category": "Sea chest and strainer, removal, install back, cleaning and painting (owner's paint), excludes repair and renewal of fasteners. In square meter per location",
     "description": "Over 1.25 sm",
     "uom": "location",
     "rate": 13355,
