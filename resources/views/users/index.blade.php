@@ -25,7 +25,7 @@
                     @endif
                 </td>
                 <td class="px-4 py-2 text-slate-600">{{ $user->email }}</td>
-                <td class="px-4 py-2 text-slate-500">{{ $user->created_at->format('M j, Y') }}</td>
+                <td class="px-4 py-2 text-slate-500">{{ $user->created_at?->format('M j, Y') ?? '—' }}</td>
                 <td class="px-4 py-2 text-right whitespace-nowrap space-x-3">
                     <a href="{{ route('users.edit', $user) }}" class="text-hull-700 hover:underline font-medium">Edit</a>
                     @if ($user->id !== auth()->id())
