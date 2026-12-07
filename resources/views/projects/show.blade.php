@@ -28,7 +28,7 @@
     </div>
 @else
     <div class="bg-white rounded-lg border border-slate-200 overflow-hidden flex" id="gantt">
-        <div id="gLeft" class="shrink-0 border-r-2 border-slate-300" style="width:900px"></div>
+        <div id="gLeft" class="shrink-0 border-r-2 border-slate-300" style="width:912px"></div>
         <div id="gRight" class="overflow-x-auto flex-1"></div>
     </div>
 @endif
@@ -111,7 +111,7 @@ const PROJECT = { start: '{{ $project->planned_start->toDateString() }}', end: '
 
 const MS = 86400000, DAY = 28, ROW = 52, HEAD = 56;
 /* Left table columns: Service | Planned | Actual | Qty | UOM | Rate | Total | Done */
-const GRID = 'minmax(0,1fr) 92px 112px 48px 52px 84px 100px 38px';
+const GRID = 'minmax(0,1fr) 92px 112px 48px 64px 84px 100px 38px';
 const peso = n => '₱' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const money = n => Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const qtyFmt = n => Number(n || 0).toLocaleString('en-PH', { maximumFractionDigits: 2 });
@@ -218,7 +218,7 @@ function renderGantt() {
             <span class="text-xs tabular-nums text-slate-600">${short(t.ps)} – ${short(t.pe)}</span>
             <span class="text-xs tabular-nums"><span class="block text-slate-700">${short(t.as)} – ${t.ae ? short(t.ae) : (t.as ? 'ongoing' : '—')}</span><span class="block font-medium" style="color:${S.color}">${varianceText(t, st)}</span></span>
             <span class="text-xs tabular-nums text-right text-slate-700">${qtyFmt(t.qty)}</span>
-            <span class="text-xs text-slate-600 truncate" title="${esc(t.uom)}">${esc(t.uom || '—')}</span>
+            <span class="pl-3 text-xs text-slate-600 truncate" title="${esc(t.uom)}">${esc(t.uom || '—')}</span>
             <span class="text-xs tabular-nums text-right text-slate-700">${money(t.rate)}</span>
             <span class="text-xs tabular-nums text-right font-semibold text-slate-800">${money(lineTotal(t))}</span>
             <span class="text-sm tabular-nums text-right font-medium">${t.pct}%</span></button>`;
@@ -239,7 +239,7 @@ function renderGantt() {
     });
 
     const todayLine = showToday ? `<div class="absolute top-0 bottom-0 z-10 pointer-events-none" style="left:${X(today) + DAY / 2 - 1}px;width:2px;background:#dc2626"></div>` : '';
-    left.innerHTML = `<div style="height:${HEAD}px" class="flex items-end px-3 pb-1.5 text-xs font-medium text-slate-600 border-b-2 border-slate-300 bg-hull-100"><div style="display:grid;grid-template-columns:${GRID};gap:8px;width:100%"><span>Service</span><span>Planned</span><span>Actual</span><span class="text-right">Qty</span><span>UOM</span><span class="text-right">Rate (₱)</span><span class="text-right">Total (₱)</span><span class="text-right">Done</span></div></div>${leftRows}`;
+    left.innerHTML = `<div style="height:${HEAD}px" class="flex items-end px-3 pb-1.5 text-xs font-medium text-slate-600 border-b-2 border-slate-300 bg-hull-100"><div style="display:grid;grid-template-columns:${GRID};gap:8px;width:100%"><span>Service</span><span>Planned</span><span>Actual</span><span class="text-right">Qty</span><span class="pl-3">UOM</span><span class="text-right">Rate (₱)</span><span class="text-right">Total (₱)</span><span class="text-right">Done</span></div></div>${leftRows}`;
     right.innerHTML = `<div style="width:${W}px">${header}<div class="relative" style="height:${TASKS.length * ROW}px">${weekend}${bars}${todayLine}</div></div>`;
 
     left.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openEdit(TASKS[b.dataset.i])));
