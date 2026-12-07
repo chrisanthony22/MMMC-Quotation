@@ -28,7 +28,7 @@
     </div>
 @else
     <div class="bg-white rounded-lg border border-slate-200 overflow-hidden flex" id="gantt">
-        <div id="gLeft" class="shrink-0 border-r-2 border-slate-300" style="width:840px"></div>
+        <div id="gLeft" class="shrink-0 border-r-2 border-slate-300" style="width:900px"></div>
         <div id="gRight" class="overflow-x-auto flex-1"></div>
     </div>
 @endif
@@ -43,9 +43,12 @@
         <input type="hidden" name="service_id" id="addServiceId">
         <div id="addPicked" class="hidden mt-3">
             <div class="text-sm font-medium mb-2" id="addPickedLabel"></div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                <label class="block text-sm">Quantity <span id="addUom" class="text-slate-500"></span><input name="qty" id="addQty" type="number" step="0.01" min="0" value="1" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
+            <div class="grid grid-cols-3 gap-3">
+                <label class="block text-sm">Quantity<input name="qty" id="addQty" type="number" step="0.01" min="0" value="1" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
+                <label class="block text-sm">UOM <span class="text-slate-400">(from tariff)</span><input id="addUomField" type="text" readonly tabindex="-1" class="mt-1 w-full h-10 rounded-md border border-slate-300 bg-slate-100 text-slate-600 px-3 cursor-not-allowed"></label>
                 <label class="block text-sm">Rate (₱) <span class="text-slate-400">(from tariff)</span><input id="addRate" type="number" step="0.01" readonly tabindex="-1" class="mt-1 w-full h-10 rounded-md border border-slate-300 bg-slate-100 text-slate-600 px-3 cursor-not-allowed"></label>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-3">
                 <label class="block text-sm">Planned start<input name="planned_start" id="addStart" type="date" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
                 <label class="block text-sm">Planned finish<input name="planned_end" id="addEnd" type="date" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
             </div>
@@ -107,8 +110,8 @@ const CATALOG = @json($catalog);
 const PROJECT = { start: '{{ $project->planned_start->toDateString() }}', end: '{{ $project->planned_end->toDateString() }}' };
 
 const MS = 86400000, DAY = 28, ROW = 52, HEAD = 56;
-/* Left table columns: Service | Planned | Actual | Qty | Rate | Total | Done */
-const GRID = 'minmax(0,1fr) 92px 112px 48px 84px 100px 38px';
+/* Left table columns: Service | Planned | Actual | Qty | UOM | Rate | Total | Done */
+const GRID = 'minmax(0,1fr) 92px 112px 48px 52px 84px 100px 38px';
 const peso = n => '₱' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const money = n => Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const qtyFmt = n => Number(n || 0).toLocaleString('en-PH', { maximumFractionDigits: 2 });
@@ -215,6 +218,7 @@ function renderGantt() {
             <span class="text-xs tabular-nums text-slate-600">${short(t.ps)} – ${short(t.pe)}</span>
             <span class="text-xs tabular-nums"><span class="block text-slate-700">${short(t.as)} – ${t.ae ? short(t.ae) : (t.as ? 'ongoing' : '—')}</span><span class="block font-medium" style="color:${S.color}">${varianceText(t, st)}</span></span>
             <span class="text-xs tabular-nums text-right text-slate-700">${qtyFmt(t.qty)}</span>
+            <span class="text-xs text-slate-600 truncate" title="${esc(t.uom)}">${esc(t.uom || '—')}</span>
             <span class="text-xs tabular-nums text-right text-slate-700">${money(t.rate)}</span>
             <span class="text-xs tabular-nums text-right font-semibold text-slate-800">${money(lineTotal(t))}</span>
             <span class="text-sm tabular-nums text-right font-medium">${t.pct}%</span></button>`;
@@ -235,7 +239,7 @@ function renderGantt() {
     });
 
     const todayLine = showToday ? `<div class="absolute top-0 bottom-0 z-10 pointer-events-none" style="left:${X(today) + DAY / 2 - 1}px;width:2px;background:#dc2626"></div>` : '';
-    left.innerHTML = `<div style="height:${HEAD}px" class="flex items-end px-3 pb-1.5 text-xs font-medium text-slate-600 border-b-2 border-slate-300 bg-hull-100"><div style="display:grid;grid-template-columns:${GRID};gap:8px;width:100%"><span>Service</span><span>Planned</span><span>Actual</span><span class="text-right">Qty</span><span class="text-right">Rate (₱)</span><span class="text-right">Total (₱)</span><span class="text-right">Done</span></div></div>${leftRows}`;
+    left.innerHTML = `<div style="height:${HEAD}px" class="flex items-end px-3 pb-1.5 text-xs font-medium text-slate-600 border-b-2 border-slate-300 bg-hull-100"><div style="display:grid;grid-template-columns:${GRID};gap:8px;width:100%"><span>Service</span><span>Planned</span><span>Actual</span><span class="text-right">Qty</span><span>UOM</span><span class="text-right">Rate (₱)</span><span class="text-right">Total (₱)</span><span class="text-right">Done</span></div></div>${leftRows}`;
     right.innerHTML = `<div style="width:${W}px">${header}<div class="relative" style="height:${TASKS.length * ROW}px">${weekend}${bars}${todayLine}</div></div>`;
 
     left.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openEdit(TASKS[b.dataset.i])));
@@ -281,7 +285,7 @@ addList.addEventListener('click', e => {
     const b = e.target.closest('button[data-id]'); if (!b) return;
     const s = CATALOG.find(x => x.id == b.dataset.id);
     addServiceId.value = s.id; addPickedLabel.textContent = s.category + ' — ' + s.label;
-    addUom.textContent = s.uom ? '(' + s.uom + ')' : ''; addRate.value = s.rate ?? '';
+    addUomField.value = s.uom || '—'; addRate.value = s.rate ?? '';
     addNote.textContent = s.rate === null ? 'This tariff line has no fixed rate (' + (s.note || 'actual cost') + '). It will be added at ₱0.00. Set a rate under Services & rates first if needed.' : 'Rate is fixed from the tariff. To change it, edit it under Services & rates.';
     if (!addStart.value) { addStart.value = PROJECT.start; addEnd.value = PROJECT.start; }
     addPicked.classList.remove('hidden'); addSubmit.disabled = false;

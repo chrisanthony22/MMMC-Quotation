@@ -26,7 +26,7 @@ Route::middleware('auth')->group(function () {
     // Project service lines (add / update progress / remove)
     Route::post('/projects/{project}/services', [ProjectServiceController::class, 'store'])
         ->name('projects.services.store');
-    Route::put('/project-services/{projectService}', [ProjectServiceController::class, 'update'])
+    Route::match(['put', 'patch'], '/project-services/{projectService}', [ProjectServiceController::class, 'update'])
         ->name('project-services.update');
     Route::delete('/project-services/{projectService}', [ProjectServiceController::class, 'destroy'])
         ->name('project-services.destroy');
