@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Service extends Model
 {
-    protected $fillable = ['category_id', 'sub_category', 'description', 'uom', 'rate', 'rate_note', 'is_active'];
+    protected $fillable = ['category_id', 'sub_category', 'description', 'uom', 'extra_uoms', 'rate', 'rate_note', 'is_active'];
 
-    protected $casts = ['rate' => 'decimal:2', 'is_active' => 'boolean'];
+    protected $casts = ['rate' => 'decimal:2', 'is_active' => 'boolean', 'extra_uoms' => 'array'];
 
     public function category(): BelongsTo
     {

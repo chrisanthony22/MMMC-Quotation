@@ -28,13 +28,13 @@
                     @if ($s->sub_category)<div class="text-xs text-slate-500">{{ $s->sub_category }}</div>@endif
                     {{ $s->description }}
                 </td>
-                <td class="px-4 py-2 whitespace-nowrap">{{ $s->uom }}</td>
+                <td class="px-4 py-2 whitespace-nowrap">{{ collect([$s->uom])->merge($s->extra_uoms ?? [])->filter()->implode(' × ') }}</td>
                 <td class="px-4 py-2 text-right tabular-nums whitespace-nowrap">
                     @if (! is_null($s->rate)){{ number_format($s->rate, 2) }}@else<span class="text-slate-500">{{ $s->rate_note ?: 'No fixed rate' }}</span>@endif
                 </td>
                 <td class="px-4 py-2 text-right whitespace-nowrap">
                     <button class="px-2 py-1 text-hull-700 hover:underline"
-                        onclick="openSvc({{ Js::from(['id' => $s->id, 'category_id' => $s->category_id, 'sub_category' => $s->sub_category, 'description' => $s->description, 'uom' => $s->uom, 'rate' => $s->rate, 'rate_note' => $s->rate_note, 'is_active' => $s->is_active]) }})">Edit</button>
+                        onclick="openSvc({{ Js::from(['id' => $s->id, 'category_id' => $s->category_id, 'sub_category' => $s->sub_category, 'description' => $s->description, 'uom' => $s->uom, 'extra_uoms' => $s->extra_uoms ?? [], 'rate' => $s->rate, 'rate_note' => $s->rate_note, 'is_active' => $s->is_active]) }})">Edit</button>
                     <form class="inline" method="POST" action="{{ route('services.destroy', $s) }}" onsubmit="return confirm('Delete this service? Existing projects keep their copy.')">
                         @csrf @method('DELETE')<button class="px-2 py-1 text-red-700 hover:underline">Delete</button>
                     </form>
@@ -58,10 +58,14 @@
             </select></label>
         <label class="block text-sm">Sub-category / group <span class="text-slate-400">(optional)</span><input name="sub_category" id="svcSub" class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
         <label class="block text-sm">Description<textarea name="description" id="svcDesc" rows="2" required class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"></textarea></label>
-        <div class="grid grid-cols-2 gap-3">
-            <label class="block text-sm">UOM<input name="uom" id="svcUom" placeholder="LM, SM, Hr, Unit…" class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
-            <label class="block text-sm">Rate (₱)<input name="rate" id="svcRate" type="number" step="0.01" min="0" class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
+
+        <div class="text-sm">
+            <div class="mb-1">UOM</div>
+            <div id="svcUoms" class="space-y-2"></div>
+            <button type="button" onclick="addUomRow()" class="mt-2 text-hull-700 hover:underline">＋ Add another UOM</button>
         </div>
+
+        <label class="block text-sm">Rate (₱)<input name="rate" id="svcRate" type="number" step="0.01" min="0" class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
         <label class="block text-sm">Rate note <span class="text-slate-400">(when there is no fixed rate)</span><input name="rate_note" id="svcNote" placeholder="e.g. Actual cost, +50% on above" class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
         <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" id="svcActive" value="1" checked> Available when creating projects</label>
         <div class="flex justify-end gap-2 pt-2">
@@ -73,14 +77,71 @@
 @endsection
 @push('scripts')
 <script>
+const uomList = @json($uoms->pluck('name'));
+
+// first row is "uom", the rest are "extra_uoms[]"
+function addUomRow(value = '', isMain = false) {
+    const row = document.createElement('div');
+    row.className = 'flex gap-2';
+
+    const select = document.createElement('select');
+    select.name = isMain ? 'uom' : 'extra_uoms[]';
+    select.className = 'uom-select flex-1 min-w-0 h-10 rounded-md border border-slate-300 px-3';
+    select.add(new Option('— select UOM —', ''));
+    uomList.forEach(name => select.add(new Option(name, name)));
+    if (value && !uomList.includes(value)) select.add(new Option(value, value)); // keep old values
+    select.value = value;
+    row.append(select, rowButton('＋', 'Create a new UOM', () => createUom(select)));
+
+    if (!isMain) row.append(rowButton('✕', 'Remove', () => row.remove()));
+
+    svcUoms.append(row);
+}
+
+function rowButton(text, title, onClick) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = text;
+    button.title = title;
+    button.className = 'w-10 h-10 rounded-md border border-slate-300';
+    button.onclick = onClick;
+    return button;
+}
+
+async function createUom(target) {
+    const name = prompt('New UOM (e.g. Day, Hr, LM):')?.trim();
+    if (!name) return;
+
+    try {
+        const response = await fetch(@json(route('uoms.store')), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': @json(csrf_token()) },
+            body: JSON.stringify({ name }),
+        });
+        const data = await response.json();
+        if (!response.ok) return alert(data.message || 'Could not add the UOM.');
+
+        uomList.push(data.name);
+        svcUoms.querySelectorAll('.uom-select').forEach(s => s.add(new Option(data.name, data.name)));
+        target.value = data.name;
+    } catch (error) {
+        alert('Could not add the UOM. Refresh the page and try again.');
+    }
+}
+
 function openSvc(s) {
     svcForm.action = s ? '{{ url('services') }}/' + s.id : '{{ route('services.store') }}';
     svcMethod.value = s ? 'PATCH' : 'POST';
     svcTitle.textContent = s ? 'Edit service' : 'Add service';
     svcCat.value = s ? s.category_id : svcCat.options[0].value;
     svcSub.value = s ? (s.sub_category || '') : ''; svcDesc.value = s ? s.description : '';
-    svcUom.value = s ? (s.uom || '') : ''; svcRate.value = s && s.rate !== null ? s.rate : ''; svcNote.value = s ? (s.rate_note || '') : '';
+    svcRate.value = s && s.rate !== null ? s.rate : ''; svcNote.value = s ? (s.rate_note || '') : '';
     svcActive.checked = s ? s.is_active : true;
+
+    svcUoms.replaceChildren();
+    addUomRow(s?.uom || '', true);
+    (s?.extra_uoms || []).forEach(u => addUomRow(u));
+
     svcDialog.showModal();
 }
 </script>

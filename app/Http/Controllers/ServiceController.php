@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Service;
+use App\Models\Uom;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ServiceController extends Controller
 {
@@ -22,6 +24,7 @@ class ServiceController extends Controller
         return view('services.index', [
             'services'   => $services,
             'categories' => Category::orderBy('sort_order')->orderBy('name')->get(),
+            'uoms'       => Uom::orderBy('name')->get(),
         ]);
     }
 
@@ -41,7 +44,7 @@ class ServiceController extends Controller
 
     public function destroy(Service $service)
     {
-        $service->delete(); // project_services keep their snapshot (service_id becomes null)
+        $service->delete();
 
         return back()->with('status', 'Service deleted.');
     }
@@ -52,10 +55,13 @@ class ServiceController extends Controller
             'category_id'  => ['required', 'exists:categories,id'],
             'sub_category' => ['nullable', 'string', 'max:255'],
             'description'  => ['required', 'string'],
-            'uom'          => ['nullable', 'string', 'max:50'],
+            'uom'          => ['nullable', Rule::exists('uoms', 'name')],
+            'extra_uoms'   => ['nullable', 'array'],
+            'extra_uoms.*' => ['nullable', Rule::exists('uoms', 'name')],
             'rate'         => ['nullable', 'numeric', 'min:0'],
             'rate_note'    => ['nullable', 'string', 'max:255'],
         ]);
+        $data['extra_uoms'] = array_values(array_filter($data['extra_uoms'] ?? []));
         $data['is_active'] = $request->boolean('is_active');
 
         return $data;

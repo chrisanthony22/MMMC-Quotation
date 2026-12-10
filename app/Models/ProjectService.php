@@ -8,12 +8,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ProjectService extends Model
 {
     protected $fillable = [
-        'project_id', 'service_id', 'category_name', 'description', 'uom', 'qty', 'rate',
+        'project_id', 'service_id', 'category_name', 'description', 'uom', 'qty', 'multipliers', 'rate',
         'planned_start', 'planned_end', 'actual_start', 'actual_end', 'percent_complete', 'remarks', 'sort_order',
     ];
 
     protected $casts = [
-        'qty' => 'float', 'rate' => 'float',
+        'qty' => 'float', 'rate' => 'float', 'multipliers' => 'array',
         'planned_start' => 'date', 'planned_end' => 'date',
         'actual_start' => 'date', 'actual_end' => 'date',
     ];
@@ -30,6 +30,12 @@ class ProjectService extends Model
 
     public function getTotalAttribute(): float
     {
-        return round($this->qty * $this->rate, 2);
+        $total = $this->qty * $this->rate;
+
+        foreach ($this->multipliers ?? [] as $m) {
+            $total *= (float) $m['qty'];
+        }
+
+        return round($total, 2);
     }
 }

@@ -48,6 +48,8 @@
                 <label class="block text-sm">UOM <span class="text-slate-400">(from tariff)</span><input id="addUomField" type="text" readonly tabindex="-1" class="mt-1 w-full h-10 rounded-md border border-slate-300 bg-slate-100 text-slate-600 px-3 cursor-not-allowed"></label>
                 <label class="block text-sm">Rate (₱) <span class="text-slate-400">(from tariff)</span><input id="addRate" type="number" step="0.01" readonly tabindex="-1" class="mt-1 w-full h-10 rounded-md border border-slate-300 bg-slate-100 text-slate-600 px-3 cursor-not-allowed"></label>
             </div>
+            {{-- one quantity box per extra UOM --}}
+            <div id="addMults" class="grid grid-cols-3 gap-3 mt-3"></div>
             <div class="grid grid-cols-2 gap-3 mt-3">
                 <label class="block text-sm">Planned start<input name="planned_start" id="addStart" type="date" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
                 <label class="block text-sm">Planned finish<input name="planned_end" id="addEnd" type="date" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
@@ -86,6 +88,7 @@
             <label class="block text-sm">Quantity<input name="qty" id="eQty" type="number" step="0.01" min="0" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
             <label class="block text-sm">Rate (₱) <span class="text-slate-400">(from tariff)</span><input id="eRate" type="number" step="0.01" readonly tabindex="-1" class="mt-1 w-full h-10 rounded-md border border-slate-300 bg-slate-100 text-slate-600 px-3 cursor-not-allowed"></label>
         </div>
+        <div id="eMults" class="grid grid-cols-2 gap-3"></div>
         <div class="flex items-center justify-between rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
             <span class="text-slate-600">Computation: <span id="eCalc" class="tabular-nums"></span></span>
             <span>Total: <b id="eTotal" class="tabular-nums"></b></span>
@@ -108,6 +111,11 @@
 const TASKS = @json($tasks);
 const CATALOG = @json($catalog);
 const PROJECT = { start: '{{ $project->planned_start->toDateString() }}', end: '{{ $project->planned_end->toDateString() }}' };
+/* extra UOMs per tariff service, and saved quantities per project line */
+const EXTRA_UOMS = {{ Js::from(\App\Models\Service::whereNotNull('extra_uoms')->pluck('extra_uoms', 'id')) }};
+const MULTS = {{ Js::from($project->services->pluck('multipliers', 'id')) }};
+/* the line id is the last part of its update URL */
+const multsOf = t => MULTS[String(t.updateUrl).split('/').filter(Boolean).pop()] || [];
 
 const MS = 86400000, DAY = 28, ROW = 52, HEAD = 56;
 /* Left table columns: Service | Planned | Actual | Qty | UOM | Rate | Total | Done */
@@ -153,8 +161,22 @@ function varianceText(t, st) {
     if (st === 'overdue') return diffDays(today, D(t.ps)) + 'd past planned start';
     return 'starts ' + short(t.ps);
 }
-/* line total: use the server's total, fall back to qty x rate */
-const lineTotal = t => (t.total !== undefined && t.total !== null ? Number(t.total) : Number(t.qty || 0) * Number(t.rate || 0));
+/* line total: qty x every extra quantity x rate */
+const lineTotal = t => multsOf(t).reduce((a, m) => a * Number(m.qty), Number(t.qty || 0) * Number(t.rate || 0));
+
+/* ---------- Extra UOM inputs ---------- */
+const multInput = (uom, i, value) => `<label class="block text-sm">${esc(uom)}<input name="multipliers[${i}]" data-uom="${esc(uom)}" type="number" step="0.01" min="0" value="${Number(value)}" required class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>`;
+
+function compute(qty, uom, rate, box) {
+    const parts = [qtyFmt(qty) + (uom ? ' ' + uom : '')];
+    let total = qty * rate;
+    box.querySelectorAll('input').forEach(input => {
+        const n = parseFloat(input.value) || 0;
+        parts.push(qtyFmt(n) + ' ' + input.dataset.uom);
+        total *= n;
+    });
+    return { text: parts.join(' × ') + ' × ' + money(rate) + ' = ' + money(total), total };
+}
 
 /* ---------- Summary + legend ---------- */
 (function summary() {
@@ -212,13 +234,15 @@ function renderGantt() {
     let leftRows = '', bars = '';
     TASKS.forEach((t, i) => {
         const st = statusOf(t), S = STATUS[st], top = i * ROW;
+        const extraQty = multsOf(t).map(m => `<span class="block">× ${qtyFmt(m.qty)}</span>`).join('');
+        const extraUom = multsOf(t).map(m => `<span class="block truncate">× ${esc(m.uom)}</span>`).join('');
         leftRows += `<button type="button" data-i="${i}" class="grid w-full text-left items-center gap-2 px-3 border-b border-slate-100 hover:bg-hull-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-hull-700"
               style="height:${ROW}px;grid-template-columns:${GRID}">
             <span class="min-w-0"><span class="block text-[11px] text-slate-500 truncate">${esc(t.category)}</span><span class="block text-sm truncate" title="${esc(t.name)}">${esc(t.name)}</span></span>
             <span class="text-xs tabular-nums text-slate-600">${short(t.ps)} – ${short(t.pe)}</span>
             <span class="text-xs tabular-nums"><span class="block text-slate-700">${short(t.as)} – ${t.ae ? short(t.ae) : (t.as ? 'ongoing' : '—')}</span><span class="block font-medium" style="color:${S.color}">${varianceText(t, st)}</span></span>
-            <span class="text-xs tabular-nums text-right text-slate-700">${qtyFmt(t.qty)}</span>
-            <span class="pl-3 text-xs text-slate-600 truncate" title="${esc(t.uom)}">${esc(t.uom || '—')}</span>
+            <span class="text-xs tabular-nums text-right text-slate-700">${qtyFmt(t.qty)}${extraQty}</span>
+            <span class="pl-3 min-w-0 text-xs text-slate-600"><span class="block truncate">${esc(t.uom || '—')}</span>${extraUom}</span>
             <span class="text-xs tabular-nums text-right text-slate-700">${money(t.rate)}</span>
             <span class="text-xs tabular-nums text-right font-semibold text-slate-800">${money(lineTotal(t))}</span>
             <span class="text-sm tabular-nums text-right font-medium">${t.pct}%</span></button>`;
@@ -248,44 +272,52 @@ function renderGantt() {
 }
 
 /* ---------- Edit dialog ---------- */
+let editUom = '';
 function calcEdit() {
-    const q = parseFloat(eQty.value) || 0, r = parseFloat(eRate.value) || 0;
-    eCalc.textContent = qtyFmt(q) + ' × ' + money(r) + ' = ' + money(q * r);
-    eTotal.textContent = peso(q * r);
+    const c = compute(parseFloat(eQty.value) || 0, editUom, parseFloat(eRate.value) || 0, eMults);
+    eCalc.textContent = c.text;
+    eTotal.textContent = peso(c.total);
 }
 function openEdit(t) {
     editForm.action = t.updateUrl; delForm.action = t.deleteUrl;
     editName.textContent = t.category + ' — ' + t.name;
     ePs.value = t.ps; ePe.value = t.pe; eAs.value = t.as || ''; eAe.value = t.ae || '';
     ePct.value = t.pct; ePctOut.textContent = t.pct + '%'; eQty.value = t.qty; eRate.value = t.rate; eRem.value = t.remarks || '';
+    editUom = t.uom || '';
+    eMults.innerHTML = multsOf(t).map((m, i) => multInput(m.uom, i, m.qty)).join('');
     calcEdit();
     editDialog.showModal();
 }
 ePct.addEventListener('input', () => { ePctOut.textContent = ePct.value + '%'; });
 eQty.addEventListener('input', calcEdit);
-eRate.addEventListener('input', calcEdit);
+eMults.addEventListener('input', calcEdit);
 eAe.addEventListener('change', () => { if (eAe.value) { ePct.value = 100; ePctOut.textContent = '100%'; if (!eAs.value) eAs.value = ePs.value; } });
 
 /* ---------- Add dialog ---------- */
+let addUom = '';
 function calcAdd() {
-    const q = parseFloat(addQty.value) || 0, r = parseFloat(addRate.value) || 0;
-    addCalc.textContent = qtyFmt(q) + ' × ' + money(r) + ' = ' + money(q * r);
-    addTotal.textContent = peso(q * r);
+    const c = compute(parseFloat(addQty.value) || 0, addUom, parseFloat(addRate.value) || 0, addMults);
+    addCalc.textContent = c.text;
+    addTotal.textContent = peso(c.total);
 }
 function renderCatalog() {
     const q = addSearch.value.trim().toLowerCase();
     const hits = CATALOG.filter(s => !q || (s.label + ' ' + s.category).toLowerCase().includes(q));
+    const units = s => [s.uom, ...(EXTRA_UOMS[s.id] || [])].filter(Boolean).join(' × ');
     addList.innerHTML = hits.slice(0, 80).map(s => `<button type="button" data-id="${s.id}" class="block w-full text-left px-3 py-2 hover:bg-hull-50 focus:bg-hull-50 focus:outline-none">
         <span class="block text-[11px] text-slate-500">${esc(s.category)}</span>
-        <span class="flex justify-between gap-3"><span>${esc(s.label)}</span><span class="shrink-0 tabular-nums text-slate-600">${s.rate !== null ? peso(s.rate) + (s.uom ? ' / ' + esc(s.uom) : '') : esc(s.note || 'no fixed rate')}</span></span></button>`).join('')
+        <span class="flex justify-between gap-3"><span>${esc(s.label)}</span><span class="shrink-0 tabular-nums text-slate-600">${s.rate !== null ? peso(s.rate) + (units(s) ? ' / ' + esc(units(s)) : '') : esc(s.note || 'no fixed rate')}</span></span></button>`).join('')
         + (hits.length > 80 ? `<div class="px-3 py-2 text-xs text-slate-500">${hits.length - 80} more… refine your search.</div>` : '')
         + (hits.length === 0 ? '<div class="px-3 py-6 text-center text-slate-500">No matching service. Add it under Services &amp; rates first.</div>' : '');
 }
 addList.addEventListener('click', e => {
     const b = e.target.closest('button[data-id]'); if (!b) return;
     const s = CATALOG.find(x => x.id == b.dataset.id);
+    const extras = EXTRA_UOMS[s.id] || [];
     addServiceId.value = s.id; addPickedLabel.textContent = s.category + ' — ' + s.label;
-    addUomField.value = s.uom || '—'; addRate.value = s.rate ?? '';
+    addUom = s.uom || '';
+    addUomField.value = [s.uom, ...extras].filter(Boolean).join(' × ') || '—'; addRate.value = s.rate ?? '';
+    addMults.innerHTML = extras.map((uom, i) => multInput(uom, i, 1)).join('');
     addNote.textContent = s.rate === null ? 'This tariff line has no fixed rate (' + (s.note || 'actual cost') + '). It will be added at ₱0.00. Set a rate under Services & rates first if needed.' : 'Rate is fixed from the tariff. To change it, edit it under Services & rates.';
     if (!addStart.value) { addStart.value = PROJECT.start; addEnd.value = PROJECT.start; }
     addPicked.classList.remove('hidden'); addSubmit.disabled = false;
@@ -293,7 +325,7 @@ addList.addEventListener('click', e => {
 });
 addSearch.addEventListener('input', renderCatalog);
 addQty.addEventListener('input', calcAdd);
-addRate.addEventListener('input', calcAdd);
+addMults.addEventListener('input', calcAdd);
 addStart.addEventListener('change', () => { if (!addEnd.value || addEnd.value < addStart.value) addEnd.value = addStart.value; });
 function openAdd() { renderCatalog(); addDialog.showModal(); addSearch.focus(); }
 
