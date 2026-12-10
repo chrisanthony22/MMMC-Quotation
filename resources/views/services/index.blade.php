@@ -62,7 +62,7 @@
         <div class="text-sm">
             <div class="mb-1">UOM</div>
             <div id="svcUoms" class="space-y-2"></div>
-            <button type="button" onclick="addUomRow()" class="mt-2 text-hull-700 hover:underline">＋ Add another UOM</button>
+            <button type="button" onclick="addUomRow()" class="mt-2 text-hull-700 hover:underline">Add another UOM</button>
         </div>
 
         <label class="block text-sm">Rate (₱)<input name="rate" id="svcRate" type="number" step="0.01" min="0" class="mt-1 w-full h-10 rounded-md border border-slate-300 px-3"></label>
@@ -86,47 +86,25 @@ function addUomRow(value = '', isMain = false) {
 
     const select = document.createElement('select');
     select.name = isMain ? 'uom' : 'extra_uoms[]';
-    select.className = 'uom-select flex-1 min-w-0 h-10 rounded-md border border-slate-300 px-3';
+    select.className = 'flex-1 min-w-0 h-10 rounded-md border border-slate-300 px-3';
     select.add(new Option('— select UOM —', ''));
     uomList.forEach(name => select.add(new Option(name, name)));
     if (value && !uomList.includes(value)) select.add(new Option(value, value)); // keep old values
     select.value = value;
-    row.append(select, rowButton('＋', 'Create a new UOM', () => createUom(select)));
+    row.append(select);
 
-    if (!isMain) row.append(rowButton('✕', 'Remove', () => row.remove()));
+    // extra rows can be removed
+    if (!isMain) {
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = '✕';
+        remove.title = 'Remove';
+        remove.className = 'w-10 h-10 rounded-md border border-slate-300';
+        remove.onclick = () => row.remove();
+        row.append(remove);
+    }
 
     svcUoms.append(row);
-}
-
-function rowButton(text, title, onClick) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = text;
-    button.title = title;
-    button.className = 'w-10 h-10 rounded-md border border-slate-300';
-    button.onclick = onClick;
-    return button;
-}
-
-async function createUom(target) {
-    const name = prompt('New UOM (e.g. Day, Hr, LM):')?.trim();
-    if (!name) return;
-
-    try {
-        const response = await fetch(@json(route('uoms.store')), {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': @json(csrf_token()) },
-            body: JSON.stringify({ name }),
-        });
-        const data = await response.json();
-        if (!response.ok) return alert(data.message || 'Could not add the UOM.');
-
-        uomList.push(data.name);
-        svcUoms.querySelectorAll('.uom-select').forEach(s => s.add(new Option(data.name, data.name)));
-        target.value = data.name;
-    } catch (error) {
-        alert('Could not add the UOM. Refresh the page and try again.');
-    }
 }
 
 function openSvc(s) {
