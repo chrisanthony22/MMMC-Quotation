@@ -111,6 +111,18 @@
 const TASKS = @json($tasks);
 const CATALOG = @json($catalog);
 const PROJECT = { start: '{{ $project->planned_start->toDateString() }}', end: '{{ $project->planned_end->toDateString() }}' };
+/* sort A-Z: category, then sub-category, then description (label is "sub-category — description") */
+const az = (a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' });
+const splitLabel = label => {
+    const parts = String(label ?? '').split(' — ');
+    return parts.length > 1 ? [parts.shift(), parts.join(' — ')] : ['', parts[0]];
+};
+const byService = key => (a, b) => {
+    const [subA, descA] = splitLabel(a[key]), [subB, descB] = splitLabel(b[key]);
+    return az(a.category || '', b.category || '') || az(subA, subB) || az(descA, descB);
+};
+TASKS.sort(byService('name'));
+CATALOG.sort(byService('label'));
 /* extra UOMs per tariff service, and saved quantities per project line */
 const EXTRA_UOMS = {{ Js::from(\App\Models\Service::whereNotNull('extra_uoms')->pluck('extra_uoms', 'id')) }};
 const MULTS = {{ Js::from($project->services->pluck('multipliers', 'id')) }};
